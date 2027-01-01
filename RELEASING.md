@@ -7,51 +7,68 @@ release. The audience is whoever cuts a release; contributors need [CONTRIBUTING
 
 There is no registry. A Claude Code marketplace **is a git repository** with
 `.claude-plugin/marketplace.json` in it, and `/plugin marketplace add <repo>` simply
-clones that repository. Users add ONLYOFFICE's,
-[ONLYOFFICE/agent-plugins](https://github.com/ONLYOFFICE/agent-plugins), whose entry for this
-plugin fetches the `plugin` branch of `github.com/ONLYOFFICE/agent-skills`; Codex reads the same
-repository's `.agents/plugins/marketplace.json`, which points at the same branch. So what a
-release publishes to `plugin` is what users get, and nothing in `agent-plugins` changes for a
-release. `npx skills add ONLYOFFICE/agent-skills` reads the skills from the default branch,
-`main`. Every branch of `github.com/ONLYOFFICE/agent-skills` is public — do not push anything
-that may not be. Nothing is announced or indexed automatically.
+clones that repository. Users add this repository, `r7-consult/r7-agent-skill` (marketplace
+`r7-skills`, plugin `r7-agent-skill`), or read the skills with `npx skills add
+r7-consult/r7-agent-skill` from the default branch, `main`. The upstream
+[ONLYOFFICE/agent-plugins](https://github.com/ONLYOFFICE/agent-plugins) marketplace lists the
+upstream ONLYOFFICE plugin, not this one; its remaining mention here is attribution only. So
+what a release publishes to `plugin` is what directory installs get, and nothing in the upstream
+marketplace changes for a release. The destination on GitHub is
+`github.com/r7-consult/r7-agent-skill`, configured to be published; verify the repository's public
+visibility after pushing (an unauthenticated GitHub API request currently returns 404, so it is
+not confirmed public yet). Until visibility is confirmed, do not push anything that may not be
+public. Nothing is announced or indexed automatically.
 
 ### How a release gets there
 
-The repository's origin is `git.onlyoffice.com`; `github.com/ONLYOFFICE/agent-skills` is its
-public mirror. Two workflows in `.github/workflows/` turn a version bump into a release, each
-running on one side only:
+The repository's origin is `github.com/r7-consult/r7-agent-skill` (branch `main`); it is the fork
+of [ONLYOFFICE/agent-skills](https://github.com/ONLYOFFICE/agent-skills), which remains the
+upstream project and the marketplace of its own plugin. Two workflows in
+`.github/workflows/` turn a version bump into a release, each running on one side only:
 
-1. **`create-tag.yml`, on Gitea.** A push to `main` that changes `.claude-plugin/plugin.json`
+1. **`create-tag.yml`, on Gitea (guarded by `github.server_url != 'https://github.com'`).** A
+   push to `main` that changes `.claude-plugin/plugin.json`
    runs `tools/check-manifests.mjs`, and stops there if the tag `v<version>` exists. Otherwise it
    runs the offline checks of [TESTING.md](TESTING.md) and `tools/build-plugin.mjs`, commits `dist/`
    as the next commit of the `plugin` branch — a history of its own that holds the plugin and
    nothing else; a build identical to the branch's tip is not committed again — and pushes that
-   commit and the tag `v<version>` in one atomic push: both land or neither does.
-2. The mirror carries the branch and the tag to GitHub.
+   commit and the tag `v<version>` in one atomic push: both land or neither does. On a GitHub-only
+   setup this workflow stays idle (its guard never passes) and the `plugin` branch and the tag are
+   pushed by hand instead: build with `node tools/build-plugin.mjs`, commit `dist/` to `plugin`,
+   tag `v<version>`, and push both directly to GitHub.
+2. The `plugin` branch and the tag reach GitHub (by the push mirror, when a Gitea side exists).
 3. **`release.yml`, on GitHub.** The tag checks that it matches the manifest's version, builds
    `dist/` again and fails unless the tip of `plugin` holds exactly that build, then zips `dist/`
-   and creates the GitHub release `v<version>` with `onlyoffice-devtools-<version>.zip` attached,
+   and creates the GitHub release `v<version>` with `r7-agent-skill-<version>.zip` attached,
    the archive submitted to OpenAI's directory. It pushes nothing.
 
 The `plugin` branch is what Anthropic's directory follows (*Branch or tag* in the developer
-portal) and what a marketplace entry outside this repository points at. It is made on Gitea
-because the push mirror runs `git push --mirror`, which deletes from GitHub every ref missing on
-Gitea and cannot be told not to: a branch pushed to GitHub alone is gone at the next sync. Never
-push to `plugin` on GitHub directly, and never delete it on Gitea.
+portal) and what a marketplace entry outside this repository points at. When a Gitea side with a
+push mirror publishes it, that is where it is made: the push mirror runs `git push --mirror`, which
+deletes from GitHub every ref missing on Gitea and cannot be told not to — a branch pushed to
+GitHub alone is gone at the next sync. On such a mirrored setup, never push to `plugin` on GitHub
+directly, and never delete it where it is published from. On a GitHub-only setup there is no
+mirror, so pushing `plugin` and the tag by hand from the release commit is the supported path
+(step 1 above); keep the tip of `plugin` a build of the tagged `main` commit.
+
+The GitHub releases and attachments are configured with `github.com/r7-consult/r7-agent-skill`
+as their intended destination. This destination is not yet confirmed: an unauthenticated GitHub API
+call to that repository returns 404, so neither public visibility nor installability has been
+verified. After pushing, confirm that the release exists, is publicly visible without
+authentication, and that its attachments download publicly before treating the release as done.
 
 ## What ships
 
 The repository is the plugin's source, not the plugin. `node tools/build-plugin.mjs` builds what
 an install receives into `dist/`; the release workflow zips the same files into
-`onlyoffice-devtools-<version>.zip`, the archive OpenAI's directory takes. To look at that archive
+`r7-agent-skill-<version>.zip`, the archive OpenAI's directory takes. To look at that archive
 before a release, make it on Linux or macOS the way the workflow does:
-`cd dist && zip -r -X ../onlyoffice-devtools-<version>.zip .`
+`cd dist && zip -r -X ../r7-agent-skill-<version>.zip .`
 
 | Ships | Left out |
 |---|---|
-| `.claude-plugin/plugin.json`, `plugin.json`, `assets/icon.png`, `LICENSE` | `.claude-plugin/marketplace.json`, `.claude/`, `tools/`, `evals/`, `sources.json`, `CONTRIBUTING.md`, `RELEASING.md`, `TESTING.md` |
-| `README.md`, made from the root README: the skills table links each `SKILL.md`, the line for contributors is dropped | |
+| `.claude-plugin/plugin.json`, `plugin.json`, `assets/icon.png`, `LICENSE`, `LICENSE-APACHE-2.0`, `NOTICE.md` | `.claude-plugin/marketplace.json`, `.claude/`, `tools/`, `evals/`, `sources.json`, `CONTRIBUTING.md`, `RELEASING.md`, `TESTING.md` |
+| `README.md`, made from the root README: the skills table links each `SKILL.md`, the line for contributors is dropped (English or Russian wording) | |
 | per skill: `SKILL.md`, `references/`, `templates/`, `scripts/` | per skill: `README.md`, `sources.json`, `evals/`; in `scripts/` every `README.md`, `test-validator.mjs`, `validator-tests/` and `embed-sdk`'s `sync-sdk.mjs` |
 
 The rules are in `SKILL_RULES` at the top of the script. Every tracked file under `skills/` must
@@ -66,16 +83,15 @@ icon it checks are the ones it ships.
 
 | What | Value | Where | Notes |
 |---|---|---|---|
-| Marketplace | `onlyoffice-skills` | `marketplace.json` → `name` | Goes after `@` in `/plugin install`. Kebab-case. **Do not rename to `agent-skills`** — it is on Claude Code's reserved list (with `claude-*`, `anthropic-*`, `agent-skills`, `anthropic-agent-skills`, …); the client rejects such marketplaces at `marketplace add`, and `claude plugin validate` does not catch it. |
-| Plugin | `onlyoffice-devtools` | `name` in both plugin manifests, and the entry in `marketplace.json` → `plugins[].name` | All three must match. This is the namespace prefix every skill is shown under (`onlyoffice-devtools:apps-embed-sdk`). One plugin covers every ONLYOFFICE SDK and tool; new SDKs become new skills, not new plugins. The ONLYOFFICE Apps MCP server is not part of it: it ships as a plugin of its own, from its own repository. |
+| Marketplace | `r7-skills` | `marketplace.json` → `name` | Goes after `@` in `/plugin install`. Kebab-case. **Do not rename to `agent-skills`** — it is on Claude Code's reserved list (with `claude-*`, `anthropic-*`, `agent-skills`, `anthropic-agent-skills`, …); the client rejects such marketplaces at `marketplace add`, and `claude plugin validate` does not catch it. |
+| Plugin | `r7-agent-skill` | `name` in both plugin manifests, and the entry in `marketplace.json` → `plugins[].name` | All three must match. This is the namespace prefix every skill is shown under (`r7-agent-skill:apps-embed-sdk`). One plugin covers every R7 Office SDK and tool; new SDKs become new skills, not new plugins. The R7 Apps MCP server is not part of it: it ships as a plugin of its own, from its own repository. |
 | Skills | `apps-embed-sdk`, `apps-plugin-sdk`, `apps-ui-kit`, `doceditor`, `doceditor-integration`, `doceditor-plugins`, `web-builder`, `web-converter` | `skills/<name>/SKILL.md` → `name` | Must equal the directory name. |
 
-Installation reads `/plugin install onlyoffice-devtools@onlyoffice`, from the `onlyoffice`
-marketplace in `ONLYOFFICE/agent-plugins`. That marketplace's entry repeats the plugin's
-`displayName`, `description` and links, which Claude Code shows before the plugin is installed:
-a change to them here reaches the listing only when the entry there changes too. This
-repository's own marketplace, `onlyoffice-skills`, still installs the repository root as it is;
-the README does not point at it.
+Installation reads `/plugin install r7-agent-skill@r7-skills`, from this repository's own
+marketplace, `r7-skills`, which installs the repository root as it is; the README points at it
+(`/plugin marketplace add r7-consult/r7-agent-skill`). A marketplace entry elsewhere repeats
+the plugin's `displayName`, `description` and links, which Claude Code shows before the plugin
+is installed: a change to them here reaches such a listing only when the entry there changes too.
 
 ## Versions
 
@@ -124,14 +140,14 @@ is also stated in `skills/apps-plugin-sdk/references/plugins/scopes.md`. When an
   the `--set-version` command to follow it with. Then read the critical rules in `SKILL.md`
   against the kit's pages and drop the ones the kit now states itself — only where the eval
   assertion behind the rule still passes without it. The skill links the kit's pages on the
-  docs site, so `node .claude/skills/onlyoffice-docs/scripts/docs.mjs status` must show
+  docs site, so `node .claude/skills/r7-office-docs/scripts/docs.mjs status` must show
   `docspace/ui-kit` served from production before the release. See
   `.claude/skills/sync-ui-kit/SKILL.md`.
 - `doceditor`, `doceditor-integration`, `web-builder`, `web-converter`: the target is a Docs API
   release, and `sdk-version` is the oldest Document Server the rules hold for (`8.2.0+`), not the
   newest. The skills link the official pages instead of copying them, so read the release notes
   against each skill's Core rules, and check a changed behaviour on a running
-  `onlyoffice/documentserver:<version>` container of both the old and the new version before
+  `r7-office/documentserver:<version>` container of both the old and the new version before
   rewording a rule - the source alone has misled before. Move the version with
   `node tools/sync-sources.mjs --skill <name> --set-version <x.y.z>` only when a skill drops the
   older servers.
@@ -169,10 +185,10 @@ Before tagging a release:
    The gate is `--verify` against production. While a docs release is still on the stand,
    `--verify --fallback` checks the same links there (`apiSiteFallback`) to tell a page the
    release will bring from a link that is simply wrong.
-2b. `node .claude/skills/onlyoffice-docs/scripts/docs.mjs status` exits 0: production serves
+2b. `node .claude/skills/r7-office-docs/scripts/docs.mjs status` exits 0: production serves
    `llms.txt` and a Markdown page for every section, so the skills' "append `.md`" and `llms.txt`
    instructions work for users. Exit 1 means only the stand serves them, and the release waits
-   for the docs. `node .claude/skills/onlyoffice-docs/scripts/test-docs.mjs` passes.
+   for the docs. `node .claude/skills/r7-office-docs/scripts/test-docs.mjs` passes.
 3. The plugin eval suite passes after the last content change:
    `claude plugin eval . --json evals/results/release.json --threshold 0.8 --trust-plugin --no-publish --allow-tools Write Edit Bash WebFetch`
    (the `heavy` cases need the network for npm; run them once, `--tag heavy`). Pin `--model`
@@ -184,11 +200,22 @@ Before tagging a release:
 5a. `node tools/build-plugin.mjs` passes on the release commit, and
    `claude plugin validate dist --strict` and `claude plugin validate dist/skills --strict` pass
    on what it built.
-6. Merge into `main` on Gitea; `create-tag.yml` publishes the `plugin` branch and tags the merge
-   commit `v<version>`. Once the mirror has carried both, `release.yml` on GitHub creates the
-   release: `git ls-remote https://github.com/ONLYOFFICE/agent-skills refs/heads/plugin refs/tags/v<version>`
-   lists both, the tip of `plugin` says `built from v<version>`, and the release has the zip
-   attached.
+6. Merge into `main`; `create-tag.yml` (on Gitea) publishes the `plugin` branch and tags the merge
+   commit `v<version>`, or, on a GitHub-only setup, push both by hand. Once both are on GitHub,
+   `release.yml` creates the
+   release: `git ls-remote https://github.com/r7-consult/r7-agent-skill refs/heads/plugin refs/tags/v<version>`
+   lists both, the tip of `plugin` says `built from v<version>`, and the release has
+   `r7-agent-skill-<version>.zip` attached. After pushing, confirm the target repository is publicly
+   visible before treating its install commands as available.
+
+### Existing tags
+
+`v0.2.0` and `v0.3.0` were cut from the upstream ONLYOFFICE history before this fork was renamed
+to `r7-agent-skill`; their GitHub releases and `plugin` branch commits carry the upstream plugin
+name and archive name (`onlyoffice-devtools-<version>.zip`). Those tags are not deleted or moved:
+the next release uses a version above `0.3.0`, so `create-tag.yml`'s `v<version>` check never
+collides, and a re-run on an existing tag still stops after the manifest check. Do not re-point a
+published tag to a new build.
 
 ## Not yet done
 

@@ -1,6 +1,6 @@
-# ONLYOFFICE Apps Embed SDK skill
+# R7 Apps Embed SDK skill
 
-Teaches an AI coding agent to embed ONLYOFFICE Apps (formerly DocSpace) into a web
+Teaches an AI coding agent to embed R7 Apps (formerly DocSpace) into a web
 application with the Embed SDK (`@onlyoffice/docspace-sdk-js`, historically the "JavaScript
 SDK"): a file manager, an editor or
 viewer, a room or file selector, an uploader, the forms gallery, AI chat or a personal files
@@ -22,7 +22,7 @@ StrictMode breaks the frame in development only.
 
 ## Install
 
-Comes with the `onlyoffice-devtools` plugin — see [Install](../../README.md#install). On its own, copy
+Comes with the `r7-agent-skill` plugin — see [Install](../../README.md#install). On its own, copy
 this directory to where your agent scans for skills (for example `~/.claude/skills/apps-embed-sdk/`),
 or hand it `SKILL.md`.
 
@@ -40,7 +40,7 @@ checks, and how they are kept in step with the SDK: [scripts/README.md](scripts/
 
 Embed SDK **2.2.0** from npm, or the portal's own script (`/static/scripts/sdk/{version}/api.js`)
 for pages without a build step and for portals older than the package. Portal behaviour is
-recorded against ONLYOFFICE Apps 4.0, with the places where an older portal differs marked.
+recorded against R7 Apps 4.0, with the places where an older portal differs marked.
 Node 18 or newer.
 
 ## Read more

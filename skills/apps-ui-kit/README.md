@@ -1,7 +1,7 @@
-# ONLYOFFICE UI kit skill
+# R7 Office UI kit skill
 
 Teaches an AI coding agent to build screens in your own React application out of the
-component library ONLYOFFICE DocSpace and ONLYOFFICE Apps are made of, `@onlyoffice/apps-ui-kit`.
+component library R7 Apps and R7 Apps are made of, `@onlyoffice/apps-ui-kit`.
 Describe the screen and the agent produces it with the kit's own components, its two providers
 mounted, and the prop names the kit actually reads.
 
@@ -19,7 +19,7 @@ until `labelVisible` is set; a `Textarea` in a flex row collapses; a column `gap
 
 ## Install
 
-Comes with the `onlyoffice-devtools` plugin — see [Install](../../README.md#install). On its own, copy
+Comes with the `r7-agent-skill` plugin — see [Install](../../README.md#install). On its own, copy
 or symlink this directory to where your agent scans for skills (for example
 `~/.claude/skills/apps-ui-kit/`), or hand it `SKILL.md`.
 

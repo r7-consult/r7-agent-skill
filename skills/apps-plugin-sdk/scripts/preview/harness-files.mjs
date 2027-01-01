@@ -29,7 +29,7 @@
  * ThemeProviderComponent from the barrel is enough. Without it every var() in the plugin's
  * CSS would silently fall back and a colour finding would be noise.
  *
- * Two things the ONLYOFFICE Apps client provides and the kit does not, so the harness provides
+ * Two things the R7 Apps client provides and the kit does not, so the harness provides
  * them and says so rather than pretending the page is the portal. The base typography: the
  * provider sets --font-family as a variable; the rule that applies it to the document lives in
  * the client's own stylesheet. And the theme variables styles.md recommends that the kit's
@@ -86,7 +86,7 @@ export const harnessHtml = () => `<!doctype html>
 <meta charset="utf-8" />
 <title>plugin preview</title>
 <style>
-  /* The portal's own global typography - in the ONLYOFFICE Apps client's stylesheet, not the kit. */
+  /* The portal's own global typography - in the R7 Apps client's stylesheet, not the kit. */
   html, body { margin: 0; padding: 0; }
   body {
     font-family: var(--font-family, "Open Sans", sans-serif);

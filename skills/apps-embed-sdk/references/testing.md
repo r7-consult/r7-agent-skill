@@ -1,4 +1,4 @@
-# Testing embedded ONLYOFFICE Apps frames
+# Testing embedded R7 Apps frames
 
 What can and cannot be asserted, based on a working Playwright suite for the SDK.
 
@@ -31,7 +31,7 @@ Caveats observed in practice:
 
 ## What NOT to assert
 
-The DOM inside the ONLYOFFICE Apps iframe (headers, menus, filters) is cross-origin in real
+The DOM inside the R7 Apps iframe (headers, menus, filters) is cross-origin in real
 deployments and version-dependent — treat any reach-in as best-effort, wrapped in
 try/catch, never as a hard assertion.
 

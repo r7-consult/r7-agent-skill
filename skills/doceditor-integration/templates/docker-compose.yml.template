@@ -47,7 +47,7 @@ services:
       retries: 3
 
   documentserver:
-    image: onlyoffice/documentserver:{{DOCUMENTSERVER_TAG}}
+    image: r7-office/documentserver:{{DOCUMENTSERVER_TAG}}
     # Always present, so one `docker compose up` (or `make up`) gives a
     # fresh clone a working editor - see compose.md's "MAKING DOCUMENT
     # SERVER REACHABLE LOCALLY". If the user's own container must win, put
@@ -61,7 +61,7 @@ services:
       ALLOW_PRIVATE_IP_ADDRESS: "true"
     networks: [frontend, backend]
     volumes:
-      - documentserver-data:/var/www/onlyoffice/Data
+      - documentserver-data:/var/www/r7-office/Data
     # Floor this at 4g regardless of how small every other service's limit
     # is - Document Server OOM-kills silently under real edit/conversion
     # load at lower limits, not at startup, which surfaces later as "the

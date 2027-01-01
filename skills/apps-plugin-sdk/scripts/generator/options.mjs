@@ -106,7 +106,7 @@ export const parseCliOptions = (argv) => {
     pluginName,
     scopeNames,
     targetDir,
-    description: readFlag(argv, "description") ?? `ONLYOFFICE Apps plugin ${name}`,
+    description: readFlag(argv, "description") ?? `R7 Apps plugin ${name}`,
     author: readFlag(argv, "author") ?? "",
     extraLocales,
   };

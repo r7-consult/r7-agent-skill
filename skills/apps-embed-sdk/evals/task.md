@@ -7,7 +7,7 @@ is for the operator only and must never be shown to the agent.
 
 ---
 
-Build a small internal admin panel that integrates ONLYOFFICE DocSpace. Create it from
+Build a small internal admin panel that integrates R7 Office DocSpace. Create it from
 scratch in this empty directory.
 
 Context:

@@ -40,7 +40,7 @@ another site, and bumping a version.
 - A host named `<name>Fallback` (`apiSiteFallback`, the docs stand) is a stand-in for `<name>`,
   never a link base: no text links to it, `--check` never sees it. `--verify --fallback` requests
   every link built on `<name>` from the twin instead — the way to verify links against the stand
-  before production serves the pages — and the internal `.claude/skills/onlyoffice-docs` script
+  before production serves the pages — and the internal `.claude/skills/r7-office-docs` script
   reads from it when production has no Markdown page.
 
 ## Commands

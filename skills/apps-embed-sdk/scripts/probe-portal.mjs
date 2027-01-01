@@ -165,7 +165,7 @@ function report(f) {
   say("SDK bundles (/static/scripts/sdk/{v}/api.js):");
   for (const [v, s] of Object.entries(f.bundles)) say(`  ${v}: ${s}`);
   if (!f.newest) {
-    say("  → no known bundle answers 200. Either the URL is not an ONLYOFFICE Apps portal or a proxy hides /static. Stop here and ask the user.");
+    say("  → no known bundle answers 200. Either the URL is not an R7 Apps portal or a proxy hides /static. Stop here and ask the user.");
   } else {
     say(`  → portal SDK version: ${f.newest}${f.oauthMarker ? " (getToken present → OAuth mode available)" : " (no getToken marker → no OAuth mode)"}`);
   }
@@ -190,7 +190,7 @@ function report(f) {
   say("Recommendations:");
 
   if (!f.newest) {
-    say("  - No SDK bundle answered. If the user confirms this is an ONLYOFFICE Apps portal that is simply unreachable from here, load the portal script at runtime and try the known versions newest-first (2.2.0, 2.1.0, 2.0.0); keep npm for types only, use nothing that needs a version the portal may lack, and say in the report that the version was not verified.");
+    say("  - No SDK bundle answered. If the user confirms this is an R7 Apps portal that is simply unreachable from here, load the portal script at runtime and try the known versions newest-first (2.2.0, 2.1.0, 2.0.0); keep npm for types only, use nothing that needs a version the portal may lack, and say in the report that the version was not verified.");
   }
 
   if (f.newest) {

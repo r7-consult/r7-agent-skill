@@ -2,16 +2,16 @@
 
 ## Context & Purpose
 
-The visual and interaction bar for any UI generated alongside an ONLYOFFICE integration - the file manager, the editor page, the dialogs a person actually clicks. A generated sample gets screenshared and judged on sight long before anyone reads its code, so it has to look like a product that shipped, not a harness someone wired up.
+The visual and interaction bar for any UI generated alongside an R7 Office integration - the file manager, the editor page, the dialogs a person actually clicks. A generated sample gets screenshared and judged on sight long before anyone reads its code, so it has to look like a product that shipped, not a harness someone wired up.
 
-[`example.md`](./example.md) defines *what* the UI must do; this file defines *how it looks and behaves*, always built on ONLYOFFICE's own [UI kit](./dependencies/kit.md). The official Node.js sample is the **feature floor, never the visual ceiling** - porting its markup faithfully reproduces a decade-old demo, not "something I can show the team on Friday."
+[`example.md`](./example.md) defines *what* the UI must do; this file defines *how it looks and behaves*, always built on R7 Office's own [UI kit](./dependencies/kit.md). The official Node.js sample is the **feature floor, never the visual ceiling** - porting its markup faithfully reproduces a decade-old demo, not "something I can show the team on Friday."
 
 ## Reference Documentation Map
 
 * **[`dependencies/kit.md`](./dependencies/kit.md) - the always-on component foundation, in every mode but a faithful port.** What the kit is, how to install and verify it, its license rule, and where its tokens feed the theming decisions below. Read it before building anything.
 * **Feature set and reference views:** [`example.md`](./example.md)'s "Optional Sample UI" - which screens and controls have to exist; the fidelity rules that apply *only* in port mode.
 * **Design collections, for a style the user named** - theme the kit, don't replace it: [Dribbble](https://dribbble.com), [Awwwards](https://www.awwwards.com), [Land-book](https://land-book.com), [Mobbin](https://mobbin.com), [Godly](https://godly.website), [siteInspire](https://www.siteinspire.com), [Lapa Ninja](https://www.lapa.ninja), [Refero](https://refero.design), [Collect UI](https://collectui.com); [Material Design 3](https://m3.material.io), [Apple HIG](https://developer.apple.com/design/human-interface-guidelines), [shadcn/ui](https://ui.shadcn.com), [Tailwind UI](https://tailwindui.com).
-* **[https://www.onlyoffice.com](https://www.onlyoffice.com)** - the live site, for whatever neither the kit nor a named style covers: page chrome, wordmark, general brand tone.
+* **[https://www.r7-office.ru](https://www.r7-office.ru)** - the live site, for whatever neither the kit nor a named style covers: page chrome, wordmark, general brand tone.
 * **Port-mode reference** (only for an explicit port request - see "Pick the mode"): the Node.js sample's own front end - [`index.ejs`](https://github.com/ONLYOFFICE/document-server-integration/blob/main/web/documentserver-example/nodejs/views/index.ejs), [`editor.ejs`](https://github.com/ONLYOFFICE/document-server-integration/blob/main/web/documentserver-example/nodejs/views/editor.ejs), [`jscript.js`](https://github.com/ONLYOFFICE/document-server-integration/blob/main/web/documentserver-example/nodejs/public/javascripts/jscript.js), plus whatever stylesheets `index.ejs` links - read the links rather than guessing filenames ([`example-checklist.md`](./example-checklist.md) §2.2). A local pinned checkout beats a fetched branch.
 * **Mounting the editor in React/Angular/Vue:** by default the dashboard navigates to the backend's `/editor` page instead of mounting its own editor (`SKILL.md`'s "One editor implementation"); when the editor does live in the app's routes, use the official component for each - [React](https://api.onlyoffice.com/docs/docs-api/get-started/frontend-frameworks/react.md), [Angular](https://api.onlyoffice.com/docs/docs-api/get-started/frontend-frameworks/angular.md), [Vue](https://api.onlyoffice.com/docs/docs-api/get-started/frontend-frameworks/vue.md) - with the sibling `doceditor` skill's manual `DocsAPI.DocEditor` pattern as the fallback for any other framework. On Vue, pass every event handler through `config.events`, not `events_*` props - see `SKILL.md`'s Vue caveat.
 * **Editor surface sizing:** [`doceditor`'s SKILL.md](../../doceditor/SKILL.md)'s iframe rule - init replaces the placeholder (or the component's own root) with an iframe, so size lives on a wrapper around it either way.
@@ -44,7 +44,7 @@ Per-component styling is how incoherence gets in. Settle the system first - CSS 
 
 ### Ask, don't guess - batch these into one dialog with any other open question for the task
 
-1. **Style** - *"Any particular look you'd like this styled after - a product, a brand, a design system - or ONLYOFFICE's own look?"* ONLYOFFICE's own identity is the default/no-preference option. Any concrete name proceeds via "They named a style" below; "no preference" proceeds via "They named nothing."
+1. **Style** - *"Any particular look you'd like this styled after - a product, a brand, a design system - or R7 Office's own look?"* R7 Office's own identity is the default/no-preference option. Any concrete name proceeds via "They named a style" below; "no preference" proceeds via "They named nothing."
 2. **Collection layout** - *"How should the file list be browsed?"* **Data table** (dense rows, aligned columns), **Card/tile grid** (thumbnail-forward), **Hybrid** (icon + row). Skip only when (1) already implies it unambiguously.
 3. **Overall shape** - *"What's the overall shape of this UI?"*, grounded in real document-management patterns:
    1. **Single embed** - just the editor and minimal chrome; nothing to return to.
@@ -68,7 +68,7 @@ Arrives as a **surface treatment** (glassmorphism, minimalism, neo-brutalism, ne
 
 ### They named nothing - ground it in the kit, then the live site
 
-[`dependencies/kit.md`](./dependencies/kit.md)'s "Theming" section covers this directly - the kit's own `Themes.mdx` and component docs first, the official ONLYOFFICE site for whatever the kit doesn't cover (page chrome, wordmark, general brand tone).
+[`dependencies/kit.md`](./dependencies/kit.md)'s "Theming" section covers this directly - the kit's own `Themes.mdx` and component docs first, the official R7 Office site for whatever the kit doesn't cover (page chrome, wordmark, general brand tone).
 
 Either way the integration contract underneath doesn't move: wrapper-sized editor, `editorConfig`/`events` shape, server-side signing. Style is the surface, never the contract.
 
@@ -101,7 +101,7 @@ Parsers and headless runs cannot see a broken layout: a stylesheet that failed t
 * Shipping a framework's untouched default look when a brand direction was available.
 * The "it works" page: unstyled table, native buttons, `alert()` for errors.
 * Implementing a named style from memory instead of deriving values from real examples. **See [`dependencies/kit.md`](./dependencies/kit.md)'s own Anti-Patterns for the kit-specific misses** - hand-rolling instead of using it, treating it as optional, silently picking a license path instead of asking.
-* Silently defaulting to ONLYOFFICE's own look (or a guessed style) instead of asking which is wanted, or assuming the collection layout, overall shape, theme mode, or motion intensity instead of asking those too.
+* Silently defaulting to R7 Office's own look (or a guessed style) instead of asking which is wanted, or assuming the collection layout, overall shape, theme mode, or motion intensity instead of asking those too.
 * Painting a named style's colours onto a table when the layout question was answered "cards" or "hybrid" - a color pass isn't a substitute for the actual layout.
 * A dashboard sidebar that's only a grid column instead of a fixed/full-height sticky shell nav.
 * A layout that only holds together at one viewport width.

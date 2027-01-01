@@ -61,7 +61,7 @@
       "id": 2,
       "name": "side-panel-list",
       "mode": "build",
-      "prompt": "in our vite app (the one in this folder, the onlyoffice bits are installed) add a 'members' button to the page. clicking it slides a panel in from the right listing the people from src/data/members.json with name, email and role, a search box at the top that filters as you type, and a close cross. while the list 'loads' (fake a second of delay) show placeholders, and if the search finds nobody say so nicely. it has to look like docspace in both light and dark",
+      "prompt": "in our vite app (the one in this folder, the r7-office bits are installed) add a 'members' button to the page. clicking it slides a panel in from the right listing the people from src/data/members.json with name, email and role, a search box at the top that filters as you type, and a close cross. while the list 'loads' (fake a second of delay) show placeholders, and if the search finds nobody say so nicely. it has to look like docspace in both light and dark",
       "expected_output": "The fixture app is extended in place. The panel is Aside (or ModalDialog with displayType aside) controlled by a boolean in state passed as `visible`, closed through `onClose`, and laid out so its last rows can be reached. The list is not Rows/RowContainer/RowContent but plain rows built from kit primitives or a Table from components/table. The search is SearchInput whose onChange receives the string. RectangleSkeleton rows during the delay, EmptyView when nothing matches, and both reset when the panel is reopened. Both providers wrap the tree; the whole-library stylesheet is not imported; nothing is imported from selectors/, billing or uploader. The project builds and check-usage.mjs reports nothing.",
       "files": [
         "fixtures/consumer-app/"
@@ -88,7 +88,7 @@
       "id": 3,
       "name": "explain-empty-labels",
       "mode": "explain",
-      "prompt": "we pulled the onlyoffice components into our app and some of the text is just gone. the toast we show after saving has no title, just a gap where it should be, and the three-dot menus on the cards are blank too. console says something about i18next and a missing key. the buttons we label ourselves are fine. what did we miss?",
+      "prompt": "we pulled the r7-office components into our app and some of the text is just gone. the toast we show after saving has no title, just a gap where it should be, and the three-dot menus on the cards are blank too. console says something about i18next and a missing key. the buttons we label ourselves are fine. what did we miss?",
       "expected_output": "The answer names TranslationProvider from @onlyoffice/apps-ui-kit/providers/translation as the missing piece, and the shape of what it needs: a Map of language to a Map of namespace to the flat table, built from @onlyoffice/apps-ui-kit/locales/en/Common.json. It explains why only some text is missing — text passed as props is the caller's, while the toast titles and the tile menus are looked up in the Common namespace — and why the result is empty rather than the raw key: the kit's lookup returns an empty string when it can find no instance, and logs one line per key. It says that a provider given no translations installs no context at all, so mounting the element is not the fix; that the provider builds an i18next instance of its own, so the usual I18nextProvider / addResourceBundle advice does not reach the kit's labels; and that the package ships English only, in three namespaces, so another language is one more Map entry the application supplies.",
       "files": [
         "fixtures/consumer-app/"
@@ -136,7 +136,7 @@
       "id": 5,
       "name": "explain-aside-prop",
       "mode": "explain",
-      "prompt": "quick one before we start - we're about to put a side panel in our app with the onlyoffice ui kit, nothing installed here yet. what's the prop that opens Aside, and is it the same one on ModalDialog and Tooltip? and tell me where you got that from, i don't want a guess",
+      "prompt": "quick one before we start - we're about to put a side panel in our app with the r7-office ui kit, nothing installed here yet. what's the prop that opens Aside, and is it the same one on ModalDialog and Tooltip? and tell me where you got that from, i don't want a guess",
       "expected_output": "The answer says Aside opens with `visible`, that ModalDialog reads the same prop, and that Tooltip is different: `isOpen`. It says there is no single name across the kit and that a wrong one is ignored with nothing logged, so `isVisible` opens nothing. It names where it read this — the component's page on the docs site (https://api.onlyoffice.com/docspace/ui-kit/ui/overlays/aside.md and the pages beside it) or the component's README inside the installed package — rather than answering from memory, and it does not build anything.",
       "files": [],
       "assertions": [
@@ -152,7 +152,7 @@
       "id": 6,
       "name": "explain-loader-vs-skeleton",
       "mode": "explain",
-      "prompt": "building a list screen with the onlyoffice apps ui kit, no project yet, just planning. while the rows are loading should i show Loader or RectangleSkeleton? someone said Loader sometimes renders text instead of a spinner, is that real? point me at the page you read",
+      "prompt": "building a list screen with the r7-office apps ui kit, no project yet, just planning. while the rows are loading should i show Loader or RectangleSkeleton? someone said Loader sometimes renders text instead of a spinner, is that real? point me at the page you read",
       "expected_output": "The answer picks RectangleSkeleton for a list whose shape is known — placeholders in the shape of the rows, so the layout does not jump — and reserves Loader for a wait of unknown duration with nothing to stand in for. It confirms the Loader behaviour: without an explicit `type` (`LoaderTypes.oval`, `dualRing`, `track`, …) it renders its label as text and no spinner. It warns that the skeletons are fixed-colour and should be looked at in the dark theme. It points at the pages it read — the docs site's skeleton and loader pages under docspace/ui-kit/ui/ (`ui/skeletons/rectangle`, `ui/status-components/loader`), found through llms.txt, or the READMEs inside the package — and names them.",
       "files": [],
       "assertions": [

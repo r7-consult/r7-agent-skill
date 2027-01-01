@@ -1,9 +1,9 @@
 ---
 name: apps-embed-sdk
 description: >
-  Embed ONLYOFFICE Apps (formerly DocSpace) into web apps with the Embed SDK
+  Embed R7 Apps (formerly DocSpace) into web apps with the Embed SDK
   (@onlyoffice/docspace-sdk-js).
-  Use when the user wants to embed an ONLYOFFICE Apps file manager, document editor or
+  Use when the user wants to embed an R7 Apps file manager, document editor or
   viewer, room/file selector dialog, file uploader, forms gallery, AI chat, or
   personal files section; when configuring TFrameConfig, authentication (login
   hash flow, OAuth getToken, public room tokens, API keys, 2FA questions), frame
@@ -12,15 +12,15 @@ description: >
   iframe that is blank, returns 401, fails CSP or X-Frame-Options; or when a connector
   built on this SDK needs a new login or file flow. Not for DocSpace plugins
   (apps-plugin-sdk) or for the Document Server Docs API outside an embedded frame.
-license: Apache-2.0
+license: AGPL-3.0-only
 metadata:
-  author: ONLYOFFICE
+  author: R7 Office
   sdk-version: "2.2.0"
 ---
 
-# ONLYOFFICE Apps Embed SDK
+# R7 Apps Embed SDK
 
-The Embed SDK (`@onlyoffice/docspace-sdk-js`, historically "JavaScript SDK") embeds ONLYOFFICE Apps UI into a host
+The Embed SDK (`@onlyoffice/docspace-sdk-js`, historically "JavaScript SDK") embeds R7 Apps UI into a host
 page as an iframe and talks to it over postMessage: one instance per frame, configured by a `TFrameConfig`, driven by
 promise-based methods and events. This file is the router — read the matching reference before writing code.
 
@@ -133,7 +133,7 @@ Programmatic password login                 → hidden System frame: getHashSett
                                               each visit getUserInfo first; status !== 200 = failure;
                                               a /confirm/… url = second factor pending → login again with
                                               the code (client 4.0.0); an older portal ignores it → OAuth
-ONLYOFFICE Apps OAuth app (SDK >= 2.2)      → getToken: () => fetch("/api/token"); backend owns the code exchange,
+R7 Apps OAuth app (SDK >= 2.2)      → getToken: () => fetch("/api/token"); backend owns the code exchange,
                                               the refresh and the secrets (auth-recipes §2 checklist)
 Backend automation, nobody in the browser   → API key against REST, not a frame
 Host portal is an OAuth provider (Nextcloud)→ providerName + inviteKey/emplType/uid (forms/chat/personal)

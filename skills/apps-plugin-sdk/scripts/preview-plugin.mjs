@@ -23,12 +23,12 @@
  * surface to a *string*: nothing has a size, no stylesheet has run, no effect has fired. So
  * the defects it cannot see are exactly the ones a user notices first - a field collapsed to
  * a sliver, a label printed over the next row, a page that drags a scrollbar across the
- * portal, a rule that restyles ONLYOFFICE Apps itself, a panel that is blank only after its effect
+ * portal, a rule that restyles R7 Apps itself, a panel that is blank only after its effect
  * throws. This pass mounts the plugin's own bundle against the real UI kit and the real theme
  * variables in Chromium, at the width each surface actually gets, in both themes, and reports
  * what it measured. Exit code 1 when there is at least one ERROR.
  *
- * It is not the portal: the kit's stylesheets are here, the ONLYOFFICE Apps client's own are not.
+ * It is not the portal: the kit's stylesheets are here, the R7 Apps client's own are not.
  * So it can prove a rule of yours escapes into portal-shaped markup, and it cannot prove the
  * reverse - that a portal rule beats one of yours. One upload still settles that.
  */
@@ -252,7 +252,7 @@ const reportLeaks = (findings, leaks) => {
   for (const { selector, hits } of leaks)
     findings.error(
       "preview-leak",
-      `the stylesheet's rule "${selector}" reaches markup the plugin does not own - ${hits} element(s) of the portal-shaped markup planted beside it, or the page's own html/body - so on the portal that rule restyles ONLYOFFICE Apps itself, in every section, for every user, until the plugin is disabled. Scope it: a .module.css, or the manifest name as a prefix on the leftmost selector`,
+      `the stylesheet's rule "${selector}" reaches markup the plugin does not own - ${hits} element(s) of the portal-shaped markup planted beside it, or the page's own html/body - so on the portal that rule restyles R7 Apps itself, in every section, for every user, until the plugin is disabled. Scope it: a .module.css, or the manifest name as a prefix on the leftmost selector`,
     );
 };
 

@@ -7,4 +7,4 @@ timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-onlyoffice docs editor plugin, background one. i add a right click item when text is selected and it shows up in the menu fine, but clicking it does nothing - i have attachContextMenuClickEvent("toTicket", fn) and fn never runs. a colleague said the editor doesn't know we listen so he added Asc.plugin.attachEditorEvent("onContextMenuClick", () => {}) to register it, still nothing. what's going on? just explain, don't build anything
+r7-office docs editor plugin, background one. i add a right click item when text is selected and it shows up in the menu fine, but clicking it does nothing - i have attachContextMenuClickEvent("toTicket", fn) and fn never runs. a colleague said the editor doesn't know we listen so he added Asc.plugin.attachEditorEvent("onContextMenuClick", () => {}) to register it, still nothing. what's going on? just explain, don't build anything

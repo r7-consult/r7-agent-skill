@@ -6,7 +6,7 @@
     "uiKit": {"host": "github", "path": "/docspace-ui-kit-react", "verify": true},
     "templates": {"host": "github", "path": "/document-templates", "verify": true},
     "createApp": {"host": "github", "path": "/create-app", "verify": true},
-    "onlyoffice": {"host": "onlyoffice", "verify": true}
+    "r7-office": {"host": "r7-office", "verify": true}
   },
   "placeholderHosts": ["documentserver", "your-documentserver-public-origin", "collectui.com", "developer.apple.com", "dribbble.com", "godly.website", "land-book.com", "m3.material.io", "mobbin.com", "refero.design", "tailwindui.com", "ui.shadcn.com", "www.awwwards.com", "www.lapa.ninja", "www.siteinspire.com"],
   "versionPatterns": [

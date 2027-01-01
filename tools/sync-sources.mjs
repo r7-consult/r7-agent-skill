@@ -21,7 +21,7 @@
  * sources.json at the repository root:
  *   hosts     name → origin (or origin plus a fixed prefix), the only place a site is named.
  *             A host named "<name>Fallback" is the stand-in for <name> (never a link base):
- *             --verify --fallback and the internal .claude/skills/onlyoffice-docs script read
+ *             --verify --fallback and the internal .claude/skills/r7-office-docs script read
  *             from it when the primary host does not serve a page.
  *   sources   name → { host, path?, verify? } for the links of the repository README
  *

@@ -21,7 +21,7 @@ The maps are flat and shared across every installed plugin: two plugins using ke
 
 ## Enums
 
-Every enum, with its members and values, is under [Enums](https://api.onlyoffice.com/docspace/plugins-sdk/usage-sdk/coding-plugin/enums.md). Two things worth knowing beyond the values: `FilesExst` covers the extensions ONLYOFFICE Apps knows, and a plain string works for your own; and every enum-valued string comes from the enum, because a near-miss compiles and is never matched ([plugin.md → Localisation](../plugins/plugin.md#localisation)).
+Every enum, with its members and values, is under [Enums](https://api.onlyoffice.com/docspace/plugins-sdk/usage-sdk/coding-plugin/enums.md). Two things worth knowing beyond the values: `FilesExst` covers the extensions R7 Apps knows, and a plain string works for your own; and every enum-valued string comes from the enum, because a near-miss compiles and is never matched ([plugin.md → Localisation](../plugins/plugin.md#localisation)).
 
 ### Roles: `UserRole`, and the `UsersType` it replaces
 

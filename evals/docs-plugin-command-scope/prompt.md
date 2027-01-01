@@ -7,4 +7,4 @@ timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-onlyoffice editor plugin question. i have const user = getUserName() at the top of my plugin script and inside callCommand i do paragraph.AddText(user) - i get ReferenceError user is not defined, but i can see it's set! so i moved it to Asc.scope.user = user, which works on the first click, but when people click fast the callback sometimes gets the wrong result, like the result of the other button. is the editor buggy? just explain, don't write me a plugin
+r7-office editor plugin question. i have const user = getUserName() at the top of my plugin script and inside callCommand i do paragraph.AddText(user) - i get ReferenceError user is not defined, but i can see it's set! so i moved it to Asc.scope.user = user, which works on the first click, but when people click fast the callback sometimes gets the wrong result, like the result of the other button. is the editor buggy? just explain, don't write me a plugin

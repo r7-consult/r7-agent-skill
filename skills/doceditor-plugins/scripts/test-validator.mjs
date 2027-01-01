@@ -173,7 +173,7 @@ const CASES = [
     exit: 0,
     codes: [],
   },
-  { name: "relative plugins.js", change: { html: GOOD_HTML.replace(RUNTIME, "../v1/plugins.js") }, exit: 1, codes: ["relative-runtime"] },
+  { name: "a relative plugins.js is the R7-documented layout - a warning, not an error", change: { html: GOOD_HTML.replace(RUNTIME, "../v1/plugins.js") }, exit: 0, codes: ["relative-runtime"] },
   { name: "no plugins.js at all", change: { html: '<html><head><script src="scripts/code.js"></script></head></html>' }, exit: 1, codes: ["no-runtime"] },
   // --- the scripts ------------------------------------------------------------------------------
   { name: "click handler without onContextMenuClick in events", change: { config: (c) => { c.variations[0].events = ["onContextMenuShow"]; } }, exit: 1, codes: ["click-event-undeclared"] },

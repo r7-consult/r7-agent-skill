@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Scaffold the Next.js/React/TypeScript reference integration via
-ONLYOFFICE's own create-app generator (https://github.com/ONLYOFFICE/create-app),
+R7 Office's own create-app generator (https://github.com/ONLYOFFICE/create-app),
 pinned to a known-good version - fetched fresh into the target directory
 rather than vendored inside this skill. Unlike document-templates' binary
 files (consumed at the generated app's own runtime), create-app is a

@@ -1,6 +1,6 @@
 # Auditing or debugging an existing integration
 
-Reviewing or debugging an ONLYOFFICE integration **someone else already wrote** - a portal that "works, sort of", an editor that warns "the document could not be saved" the moment it opens, an editor that comes up as a thin strip. The deliverable here is understanding, handed over as findings: what's wrong, why it produces exactly that symptom, and the change each one needs. That is a different job from generating a sample integration (sibling `doceditor-integration` skill) and it's held to different rules - chief among them that a review nobody asked to be a rewrite stays a review.
+Reviewing or debugging an R7 Office integration **someone else already wrote** - a portal that "works, sort of", an editor that warns "the document could not be saved" the moment it opens, an editor that comes up as a thin strip. The deliverable here is understanding, handed over as findings: what's wrong, why it produces exactly that symptom, and the change each one needs. That is a different job from generating a sample integration (sibling `doceditor-integration` skill) and it's held to different rules - chief among them that a review nobody asked to be a rewrite stays a review.
 
 **Review discipline:**
 

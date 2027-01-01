@@ -1,15 +1,15 @@
 ---
 name: apps-ui-kit
-description: Build React 19 screens with the ONLYOFFICE UI kit (@onlyoffice/apps-ui-kit) in your own web app — forms, dialogs, side panels, lists, empty states, toasts, theming and translations. Use when someone wants their app to look like ONLYOFFICE DocSpace or Apps ("a dialog in the DocSpace style", "a settings form like the portal's", "use the DocSpace components in our admin") even if they never name the kit; when they ask which kit component fits a job or what a prop is called (visible vs isVisible vs isOpen vs open); when kit components render unstyled, with empty labels, an i18n console error, a collapsed toggle, a 1px textarea or doubled spacing; when an import from the kit does not resolve or pulls in portal-only modules (selectors, billing, uploader); or when reviewing code that uses the kit. Not for plugins inside the DocSpace portal (apps-plugin-sdk), for embedding DocSpace in an iframe (apps-embed-sdk), or for other component libraries.
-license: Apache-2.0
+description: Build React 19 screens with the R7 Office UI kit (@onlyoffice/apps-ui-kit) in your own web app — forms, dialogs, side panels, lists, empty states, toasts, theming and translations. Use when someone wants their app to look like R7 Apps or Apps ("a dialog in the DocSpace style", "a settings form like the portal's", "use the DocSpace components in our admin") even if they never name the kit; when they ask which kit component fits a job or what a prop is called (visible vs isVisible vs isOpen vs open); when kit components render unstyled, with empty labels, an i18n console error, a collapsed toggle, a 1px textarea or doubled spacing; when an import from the kit does not resolve or pulls in portal-only modules (selectors, billing, uploader); or when reviewing code that uses the kit. Not for plugins inside the DocSpace portal (apps-plugin-sdk), for embedding DocSpace in an iframe (apps-embed-sdk), or for other component libraries.
+license: AGPL-3.0-only
 metadata:
-  author: ONLYOFFICE
+  author: R7 Consulting
   sdk-version: "4.0.1"
 ---
 
-# ONLYOFFICE UI kit
+# R7 Office UI kit
 
-The component library ONLYOFFICE DocSpace and ONLYOFFICE Apps are built from, used from your
+The component library R7 Apps and R7 Apps are built from, used from your
 own React application: `@onlyoffice/apps-ui-kit`.
 It fails quietly: a wrong prop name is ignored, a missing provider empties every label, and
 nothing is logged.

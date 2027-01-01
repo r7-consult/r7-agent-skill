@@ -1,20 +1,20 @@
 ---
 name: apps-plugin-sdk
-description: Build, audit and explain ONLYOFFICE Apps (formerly DocSpace) plugins made with the Plugins SDK. Use whenever someone wants to create, scaffold, extend or change one, or describes a feature inside the portal without naming the SDK, React or the UI kit — an item in the context menu, main button or profile menu, a page in the sidebar, a tab in the info panel, a handler for a custom file type, a reaction to a portal event, an admin settings form ("a button in ONLYOFFICE Apps that converts a file", "a screen inside ONLYOFFICE Apps listing our rooms"). Use it too when a plugin installs but does nothing, renders blank, shows for the wrong users or does not change after a re-upload; when someone asks to review, debug, fix or migrate an existing plugin; and for questions about scopes, hooks, items, actions or how the portal loads plugins. Not for document-editor plugins (ONLYOFFICE Docs plugins and macros), for embedding ONLYOFFICE Apps into another site (apps-embed-sdk), or for standalone REST API scripts.
-license: Apache-2.0
+description: Build, audit and explain R7 Apps (formerly DocSpace) plugins made with the Plugins SDK. Use whenever someone wants to create, scaffold, extend or change one, or describes a feature inside the portal without naming the SDK, React or the UI kit — an item in the context menu, main button or profile menu, a page in the sidebar, a tab in the info panel, a handler for a custom file type, a reaction to a portal event, an admin settings form ("a button in R7 Apps that converts a file", "a screen inside R7 Apps listing our rooms"). Use it too when a plugin installs but does nothing, renders blank, shows for the wrong users or does not change after a re-upload; when someone asks to review, debug, fix or migrate an existing plugin; and for questions about scopes, hooks, items, actions or how the portal loads plugins. Not for document-editor plugins (R7 Docs plugins and macros), for embedding R7 Apps into another site (apps-embed-sdk), or for standalone REST API scripts.
+license: AGPL-3.0-only
 metadata:
-  author: ONLYOFFICE
+  author: R7 Office
   sdk-version: "3.0.0"
   docspace-version: "4.0"
 ---
 
-# ONLYOFFICE Apps plugins
+# R7 Apps plugins
 
 Three jobs: **building** a plugin, **auditing** one that misbehaves, **explaining** how the SDK and the portal work.
 
 A plugin has two halves. A **class** registers items — a context menu entry, a sidebar page, an info panel tab — and answers the portal's loader. Every visible surface is a **React component** built from the portal's own `@onlyoffice/apps-ui-kit`, rendered by the portal inside its own React tree, with the plugin runtime reachable through hooks. The portal supplies React and the kit at load time; the plugin ships only its own code as an ES module.
 
-The difficulty in all three jobs is the same: ONLYOFFICE Apps reports almost nothing about a plugin once it has loaded. A bundle that fails to load, or whose `onLoadCallback` throws, is at least flagged to the administrator on the plugin's card; past that point a scope declared and never filled, an action returned without its payload, a role filter under the field name another scope reads — each installs and enables cleanly, and then the item never appears, the click does nothing, or the filter is skipped and everyone sees the item, with at most one line in the console. The tooling here catches that before anything reaches a portal.
+The difficulty in all three jobs is the same: R7 Apps reports almost nothing about a plugin once it has loaded. A bundle that fails to load, or whose `onLoadCallback` throws, is at least flagged to the administrator on the plugin's card; past that point a scope declared and never filled, an action returned without its payload, a role filter under the field name another scope reads — each installs and enables cleanly, and then the item never appears, the click does nothing, or the filter is skipped and everyone sees the item, with at most one line in the console. The tooling here catches that before anything reaches a portal.
 
 ## Toolkit and references
 
@@ -60,7 +60,7 @@ $SKILL/references/                   the knowledge base — read these instead o
 | A plugin that does not exist yet, or a feature added to one that does | Follow [build.md](references/build.md), all eight steps, ending in a validated `dist/plugin.zip` |
 | To know why an existing plugin misbehaves, or to have it fixed | Follow [audit.md](references/audit.md): ask about the switches, run both passes, then read |
 | An explanation rather than a project | [Explain](#explain), below |
-| "An ONLYOFFICE plugin", with nothing saying portal or editor | Ask which before anything else — a feature inside an open document is an ONLYOFFICE Docs plugin, a different product |
+| "An R7 Office plugin", with nothing saying portal or editor | Ask which before anything else — a feature inside an open document is an R7 Docs plugin, a different product |
 
 A question that turns out to need a whole feature is better answered by building it than by pasting a sketch that has never compiled.
 
@@ -80,7 +80,7 @@ A question that turns out to need a whole feature is better answered by building
 | Class-side code that calls the REST API | [`API`](references/plugins/api-plugin.md) | — (a component needs no scope for this) |
 | To embed a third-party page and talk to it | [`PostMessage`](references/plugins/post-message-plugin.md) | — |
 
-The official one-line description of each scope is in [Creating plugin template](https://api.onlyoffice.com/docspace/plugins-sdk/usage-sdk/creating-plugin-template.md) — a page that predates `ArticleNavigation`, so it lists ten; the table above maps features to them. That table is the whole list — never invent a scope, hook or field; a feature *inside* an open document is an ONLYOFFICE Docs plugin, a different product. Where a feature is reached from (`ContextMenu`, `MainButton`, `ProfileMenu` contribute an item and nothing else) and where it renders are two separate questions, and a screen's worth of content is an `ArticleNavigation` page, not a modal or a tab — the reasoning is in [build.md → 2. Pick scopes](references/build.md#2-pick-scopes).
+The official one-line description of each scope is in [Creating plugin template](https://api.onlyoffice.com/docspace/plugins-sdk/usage-sdk/creating-plugin-template.md) — a page that predates `ArticleNavigation`, so it lists ten; the table above maps features to them. That table is the whole list — never invent a scope, hook or field; a feature *inside* an open document is an R7 Docs plugin, a different product. Where a feature is reached from (`ContextMenu`, `MainButton`, `ProfileMenu` contribute an item and nothing else) and where it renders are two separate questions, and a screen's worth of content is an `ArticleNavigation` page, not a modal or a tab — the reasoning is in [build.md → 2. Pick scopes](references/build.md#2-pick-scopes).
 
 ## Explain
 

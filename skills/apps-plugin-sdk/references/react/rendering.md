@@ -1,6 +1,6 @@
 # How the portal renders a plugin component
 
-How a plugin component is rendered and what it can reach. Verified against the ONLYOFFICE Apps client this skill targets; where the SDK's types and the host's behaviour differ, both are stated.
+How a plugin component is rendered and what it can reach. Verified against the R7 Apps client this skill targets; where the SDK's types and the host's behaviour differ, both are stated.
 
 What a component can reach is on the pages beside this one — [hooks.md](hooks.md), [actions.md](actions.md), [api.md](api.md) — and the settings client is on [settings-plugin.md](../plugins/settings-plugin.md#the-settings-client). Four neighbours carry the rest: the surfaces the **host** draws each have a page — [modal-dialog.md](../components/modal-dialog.md), [selector.md](../components/selector.md), [create-dialog.md](../components/create-dialog.md), [media-viewer.md](../components/media-viewer.md), [floating-operations-button.md](../components/floating-operations-button.md); the kit's own components are in [ui-kit.md](../ui-kit.md); theme variables, the portal's measurements and how a stylesheet gets scoped in [styles.md](../styles.md); what a third-party package costs inside the portal's window in [dependencies.md](../dependencies.md).
 

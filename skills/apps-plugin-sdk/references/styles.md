@@ -1,6 +1,6 @@
 # Styling a plugin's surfaces
 
-How a plugin comes to look like ONLYOFFICE Apps, and how it avoids restyling ONLYOFFICE Apps on the way. The kit's own components and their layout mechanics are in [ui-kit.md](ui-kit.md); this file is what applies whether the markup is a kit `Button`, a plain `div` or HTML the plugin generated.
+How a plugin comes to look like R7 Apps, and how it avoids restyling R7 Apps on the way. The kit's own components and their layout mechanics are in [ui-kit.md](ui-kit.md); this file is what applies whether the markup is a kit `Button`, a plain `div` or HTML the plugin generated.
 
 The one fact behind everything below: a plugin's stylesheet is not scoped to the plugin. `plugin.css` is linked into the **main document's** head, after the portal's own stylesheets, so an unprefixed rule restyles the product ([Scoped CSS](#scoped-css)) — and the portal's rules reach into your markup in return ([What beats your rules](#what-beats-your-rules)).
 

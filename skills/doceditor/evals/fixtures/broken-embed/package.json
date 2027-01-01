@@ -2,7 +2,7 @@
   "name": "docs-portal",
   "version": "0.4.1",
   "private": true,
-  "description": "Internal document portal - ONLYOFFICE editor embed",
+  "description": "Internal document portal - R7 Office editor embed",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"

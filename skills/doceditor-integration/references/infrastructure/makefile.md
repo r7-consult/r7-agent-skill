@@ -1,9 +1,9 @@
 ---
 name: makefile
 description: Guidelines when dealing with Makefiles
-license: Apache-2.0
+license: AGPL-3.0-only
 metadata:
-  author: ONLYOFFICE
+  author: R7 Consulting
 ---
 
 # Makefile Formatting

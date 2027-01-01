@@ -1,7 +1,7 @@
 # broken-invoicer fixture
 
 A small invoice generator (as if built by a contractor and handed over) that wraps the
-ONLYOFFICE Document Builder API to produce a PDF per paid order. Used by eval scenario
+R7 Document Builder API to produce a PDF per paid order. Used by eval scenario
 `audit-broken-invoicer`.
 
 `invoicer.js` is the whole thing — no server, no queue, just the function a caller

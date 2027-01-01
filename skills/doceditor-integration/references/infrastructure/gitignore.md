@@ -3,7 +3,7 @@ name: gitignore-generator
 description: Guidelines for generating and maintaining comprehensive .gitignore files
 license: Apache-2.0
 metadata:
-  author: ONLYOFFICE
+  author: R7 Consulting
 ---
 
 # Gitignore Formatting Guidelines

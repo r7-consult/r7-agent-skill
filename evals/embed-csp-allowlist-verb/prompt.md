@@ -7,4 +7,4 @@ timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-Our deploy script needs to make sure https://crm.example.com is on our ONLYOFFICE DocSpace portal's list of domains allowed to embed it (the Embed SDK allow-list), and to print the current list first. Which HTTP calls do I make, with what permissions? Keep it short.
+Our deploy script needs to make sure https://crm.example.com is on our R7 Apps portal's list of domains allowed to embed it (the Embed SDK allow-list), and to print the current list first. Which HTTP calls do I make, with what permissions? Keep it short.

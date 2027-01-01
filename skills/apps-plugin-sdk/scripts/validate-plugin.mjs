@@ -17,7 +17,7 @@
  */
 
 /*
- * Validates an ONLYOFFICE Apps plugin project against the portal loader contract.
+ * Validates an R7 Apps plugin project against the portal loader contract.
  *
  *   node scripts/validate-plugin.mjs <pluginDir> [--invoke] [--json]
  *

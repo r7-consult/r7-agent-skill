@@ -7,4 +7,4 @@ timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-On our public marketing page we show a ONLYOFFICE DocSpace public room with sdk.initPublicRoom({ frameId, src, id, requestToken }). Which events will the frame actually send me, and which one tells me that the share link was revoked so I can show our own message? Also: can I react when a visitor clicks a file?
+On our public marketing page we show a R7 Apps public room with sdk.initPublicRoom({ frameId, src, id, requestToken }). Which events will the frame actually send me, and which one tells me that the share link was revoked so I can show our own message? Also: can I react when a visitor clicks a file?

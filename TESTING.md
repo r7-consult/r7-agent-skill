@@ -10,13 +10,13 @@ change needs. There is no CI yet; this is the protocol it will run.
 | Manifests and structure | `claude plugin validate . --strict` **and** `claude plugin validate skills --strict` | a broken `plugin.json` / `marketplace.json` (the first), a skill without frontmatter or with a bad `name` (the second — the first stops at the manifest and never reads a `SKILL.md`) | seconds |
 | Validator self-tests | `node skills/apps-embed-sdk/scripts/test-validator.mjs`, `node skills/apps-plugin-sdk/scripts/test-validator.mjs`, `node skills/apps-ui-kit/scripts/test-validator.mjs`, `node skills/doceditor-plugins/scripts/test-validator.mjs` | a rule the validators stopped enforcing; the apps-embed-sdk one also runs `sync-sources --check` and compares the validator's dictionaries with the pinned SDK (`--from <checkout at the tag or installed package>`, else an installed `@onlyoffice/docspace-sdk-js` up the directory chain); the apps-ui-kit one also runs `sync-ui-kit --check` | seconds |
 | Kit manifest | `node tools/sync-ui-kit.mjs --from <kit> --check` | a `skills/apps-ui-kit` manifest that no longer matches the kit's metadata — rerun with `--write`; needs a kit checkout or an installed package | seconds |
-| Docs script self-test | `node .claude/skills/onlyoffice-docs/scripts/test-docs.mjs` | the parsers behind the internal docs script, offline | seconds |
+| Docs script self-test | `node .claude/skills/r7-office-docs/scripts/test-docs.mjs` | the parsers behind the internal docs script, offline | seconds |
 | Plugin manifests | `node tools/check-manifests.mjs` | `plugin.json` and `.claude-plugin/plugin.json` disagreeing on a shared field, a marketplace entry or version out of step, an OpenAI listing over its length limits or naming an icon that is not there or that a directory would refuse | seconds |
 | Plugin build | `node tools/build-plugin.mjs` | a file under `skills/` that no rule says ships or not, a relative link in a shipped Markdown file to a file or heading the plugin does not carry (a maintainers' page, `evals/`, `CONTRIBUTING.md`); builds from HEAD, so commit first | seconds |
 | Links and pins | `node tools/sync-sources.mjs --check` | a link not built on a declared host, a version literal that disagrees with a skill's `sources.json` | seconds |
 | Links, live | `node tools/sync-sources.mjs --verify` (production) or `--verify --fallback` (the stand) | a page the site no longer serves | one request per link |
-| Docs availability | `node .claude/skills/onlyoffice-docs/scripts/docs.mjs status` | whether production serves `llms.txt` and Markdown pages for every section (exit 0), only the stand does (1), or neither (2) | a few requests |
-| Token budget | `claude plugin details onlyoffice-devtools` (the installed copy) | the always-on cost of the descriptions and the on-invoke cost of each skill | seconds |
+| Docs availability | `node .claude/skills/r7-office-docs/scripts/docs.mjs status` | whether production serves `llms.txt` and Markdown pages for every section (exit 0), only the stand does (1), or neither (2) | a few requests |
+| Token budget | `claude plugin details r7-agent-skill` (the installed copy) | the always-on cost of the descriptions and the on-invoke cost of each skill | seconds |
 | Behaviour | `claude plugin eval …` | whether the skills change what the agent produces — see below | model calls, dollars |
 
 ## What to run when
@@ -30,7 +30,7 @@ node skills/apps-embed-sdk/scripts/test-validator.mjs
 node skills/apps-plugin-sdk/scripts/test-validator.mjs
 node skills/apps-ui-kit/scripts/test-validator.mjs
 node skills/doceditor-plugins/scripts/test-validator.mjs
-node .claude/skills/onlyoffice-docs/scripts/test-docs.mjs
+node .claude/skills/r7-office-docs/scripts/test-docs.mjs
 node tools/sync-sources.mjs --check
 node tools/check-manifests.mjs
 node tools/build-plugin.mjs
@@ -55,7 +55,7 @@ without the grant it cannot pass. Seven cases, two arms, three runs each: about 
 
 ```sh
 node tools/sync-sources.mjs --verify
-node .claude/skills/onlyoffice-docs/scripts/docs.mjs status
+node .claude/skills/r7-office-docs/scripts/docs.mjs status
 claude plugin eval . --tag build --trust-plugin --no-publish --max-cost-usd 20 --allow-tools Write Edit Bash WebFetch
 ```
 
@@ -104,6 +104,6 @@ A claim in a reference is checked before it is written, and a correction commit 
 checked. The sources, in order of authority: the installed package's types
 (`node_modules/@onlyoffice/*/dist/types`), the SDK source at the branch the skill targets, the
 client (`DocSpace/client`, `release/v4.0.0`), and the docs page — read with
-`node .claude/skills/onlyoffice-docs/scripts/docs.mjs page <Type> --heading <text>`, whose
+`node .claude/skills/r7-office-docs/scripts/docs.mjs page <Type> --heading <text>`, whose
 `generated from: … (branch …)` line tells you which branch the page describes. A docs page
 generated from an older branch is stale, not wrong.

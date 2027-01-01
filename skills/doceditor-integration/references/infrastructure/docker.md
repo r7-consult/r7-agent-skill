@@ -3,7 +3,7 @@ name: docker
 description: Guidelines for writing Dockerfiles - image size, layer caching, multi-stage builds, and Dockerfile-side container security
 license: Apache-2.0
 metadata:
-  author: ONLYOFFICE
+  author: R7 Consulting
 ---
 
 ## When to Use
@@ -13,7 +13,7 @@ Apply these guidelines when:
 - The Makefile's `docker` recipe needs an image to actually build (see [`makefile.md`](makefile.md))
 - Image size, build speed, or Dockerfile-side container security come up
 
-For running the resulting image(s) together - `docker-compose.yml`, networking, environment/secrets wiring, runtime hardening (`read_only`, `cap_drop`, `tmpfs`), and the ONLYOFFICE Document Server address-split - see [`compose.md`](compose.md) instead.
+For running the resulting image(s) together - `docker-compose.yml`, networking, environment/secrets wiring, runtime hardening (`read_only`, `cap_drop`, `tmpfs`), and the R7 Document Server address-split - see [`compose.md`](compose.md) instead.
 
 ## Dockerfile Checklist
 

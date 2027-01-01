@@ -58,7 +58,7 @@ instance.executeInEditor(function (editor, asc, data) {
 ```
 
 `createConnector()` requires the editor to be started with the connector feature available
-(ONLYOFFICE Apps editors have it; a plain Community Server without the connector license does not —
+(R7 Apps editors have it; a plain Community Server without the connector license does not —
 `createConnector` is then `undefined`, check for it).
 
 The connector exposes two calls:
@@ -137,10 +137,10 @@ Pitfalls actually observed:
   loop above (`GetAllForms` + `SetText`/`SetChecked`), and **verify** by reading
   `GetFormsData()` back in the same `callCommand` and returning it to the host. A "fields
   filled" counter that is not derived from re-reading the document is not evidence.
-- If `GetAllForms()` returns an empty array, the file is not an ONLYOFFICE form (a plain
+- If `GetAllForms()` returns an empty array, the file is not an R7 Office form (a plain
   `.docx` with content controls, or a third-party PDF whose AcroForm fields live in the
   separate PDF builder API — `ApiTextField`, `ApiCheckBoxField`, … in `pdf/src/apiPDF.js`).
-  ONLYOFFICE Apps form-room PDFs are ONLYOFFICE forms: the official PDF-editor macro samples
+  R7 Apps form-room PDFs are R7 Office forms: the official PDF-editor macro samples
   (`autofill-fields`, `count-form-fields`) use exactly `Api.GetDocument().GetAllForms()`.
   Check the mode with `executeMethod("IsFillingFormMode")` / `IsFillingOFormMode`. `GetAllContentControls` is not a
   substitute — it enumerates content controls (structure), not form fields with keys and

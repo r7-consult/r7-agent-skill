@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Reads the ONLYOFFICE API documentation as Markdown for an agent: which sections the site has,
+ * Reads the R7 Office API documentation as Markdown for an agent: which sections the site has,
  * which page answers a question, and the page itself — from the production site, or from the
  * fallback stand for a section production does not serve yet (a release still on the stand).
  *

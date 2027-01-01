@@ -5,9 +5,9 @@ Release mechanics — versions, names, publishing — are in [RELEASING.md](RELE
 
 ## One skill per SDK
 
-Every skill lives in `skills/<name>/` and describes one ONLYOFFICE SDK or tool. `<name>`
+Every skill lives in `skills/<name>/` and describes one R7 Office SDK or tool. `<name>`
 is kebab-case and equals the `name` in the skill's frontmatter. There is one plugin,
-`onlyoffice-devtools`, for the whole repository; a new SDK is a new skill directory plus one row in
+`r7-agent-skill`, for the whole repository; a new SDK is a new skill directory plus one row in
 the README table, nothing else.
 
 ## What a skill directory contains
@@ -18,8 +18,8 @@ the README table, nothing else.
 | `README.md` | yes | For a person deciding whether to use the skill: what it does, what to ask for, the scripts it carries, what it targets — one screen. How the skill is maintained goes in `scripts/README.md` and `evals/README.md`, not here. Nothing in `SKILL.md` links to it. |
 | `references/` | yes | The knowledge base, one topic per file, loaded on demand. The place for "what the portal/SDK actually does" — tables, payload shapes, recipes, pitfalls. |
 | `evals/` | yes | The measuring instrument — see below. Not read by agents. |
-| `scripts/` | if useful | Tools an agent runs: validators, generators, probes. Every validator ships with a `test-validator.mjs` that exercises it against known-good and known-bad input and exits non-zero on a mismatch — the validator is what makes a rule mechanical, so it must not silently rot. Node only, no dependencies. No network, with one exception: a script named `probe-*.mjs` may query the portal or site the user named, reads only, and never runs from the self-test. A `README.md` here says what each script checks and how it is kept in step with the SDK. (The repository-internal `.claude/skills/onlyoffice-docs/scripts/docs.mjs` reads the docs site for the people writing references; it is not part of a shipped skill.) |
-| `sources.json` | yes | The skill's external sources: the SDK version it targets (omitted by a skill that pins none), which of the hosts declared in the root `sources.json` it links to and at which paths, and the placeholder hosts of its examples. A new site is a new host at the root first; a host named `<name>Fallback` there (`apiSiteFallback`, the docs stand) is a stand-in, never a link base — `--verify --fallback` and the internal `onlyoffice-docs` script read from it when the primary host has no page. `node tools/sync-sources.mjs --check` fails when a link or a pinned version is not traceable to it — see `.claude/skills/sync-sources/SKILL.md` for moving a skill to another site or SDK release. |
+| `scripts/` | if useful | Tools an agent runs: validators, generators, probes. Every validator ships with a `test-validator.mjs` that exercises it against known-good and known-bad input and exits non-zero on a mismatch — the validator is what makes a rule mechanical, so it must not silently rot. Node only, no dependencies. No network, with one exception: a script named `probe-*.mjs` may query the portal or site the user named, reads only, and never runs from the self-test. A `README.md` here says what each script checks and how it is kept in step with the SDK. (The repository-internal `.claude/skills/r7-office-docs/scripts/docs.mjs` reads the docs site for the people writing references; it is not part of a shipped skill.) |
+| `sources.json` | yes | The skill's external sources: the SDK version it targets (omitted by a skill that pins none), which of the hosts declared in the root `sources.json` it links to and at which paths, and the placeholder hosts of its examples. A new site is a new host at the root first; a host named `<name>Fallback` there (`apiSiteFallback`, the docs stand) is a stand-in, never a link base — `--verify --fallback` and the internal `r7-office-docs` script read from it when the primary host has no page. `node tools/sync-sources.mjs --check` fails when a link or a pinned version is not traceable to it — see `.claude/skills/sync-sources/SKILL.md` for moving a skill to another site or SDK release. |
 | `templates/` | if needed | Files a generator copies into a project. |
 
 Content language is English throughout: models read it.
@@ -34,10 +34,10 @@ naming the SDK — not as a summary of the contents.
 .claude-plugin/          plugin.json, Claude Code's manifest, and marketplace.json
 plugin.json              the Agent Plugins manifest (OpenAI, Codex); the OpenAI listing under extensions["com.openai"];
                          the fields both plugin manifests carry must agree
-assets/icon.png          the listing icon of both directories: the ONLYOFFICE mark, 1024 px, transparent
+assets/icon.png          the listing icon of both directories: the R7 Office mark, 1024 px, transparent
 .claude/skills/          repository-internal skills, not shipped in the plugin:
                          sync-sources (links and versions), sync-ui-kit (the apps-ui-kit manifest),
-                         onlyoffice-docs (read the docs site as Markdown while writing references)
+                         r7-office-docs (read the docs site as Markdown while writing references)
 sources.json             the external hosts named once for every skill;
                          `node tools/sync-sources.mjs --host apiSite=<origin>` points the whole plugin at another docs build
 tools/                   sync-sources.mjs: every link and pinned version traces to the root hosts and a skill's sources.json
@@ -142,7 +142,7 @@ tends to be lost on the next rewrite.
 claude plugin validate . --strict                              # the marketplace manifest, and only that
 claude plugin validate skills --strict                         # the SKILL.md files; the line above never reads them
 node skills/<name>/scripts/test-validator.mjs                  # for every skill that has a validator
-node .claude/skills/onlyoffice-docs/scripts/test-docs.mjs      # the internal docs script's parsers
+node .claude/skills/r7-office-docs/scripts/test-docs.mjs      # the internal docs script's parsers
 node tools/sync-sources.mjs --check                            # every link and pinned version traces to sources.json
 node tools/check-manifests.mjs                                 # both plugin manifests and the marketplace entry agree
 node tools/build-plugin.mjs                                    # every file has a rule, every link in what ships resolves

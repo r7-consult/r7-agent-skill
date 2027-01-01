@@ -1,7 +1,8 @@
 {
   "version": "8.2.0",
   "sources": {
-    "docs": {"host": "apiSite", "path": "/docs", "verify": true}
+    "docs": {"host": "apiSite", "path": "/docs", "verify": true},
+    "support": {"host": "support"}
   },
   "placeholderHosts": ["documentserver"],
   "versionPatterns": [

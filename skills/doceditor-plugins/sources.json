@@ -4,7 +4,8 @@
     "docs": {"host": "apiSite", "path": "/docs", "verify": true},
     "types": {"host": "github", "path": "/doceditor-plugin-types", "verify": true},
     "typesRaw": {"host": "raw", "path": "/doceditor-plugin-types/master", "verify": true},
-    "pluginsRuntime": {"host": "pluginsSite", "path": "/sdkjs-plugins/v1", "verify": true}
+    "pluginsRuntime": {"host": "pluginsSite", "path": "/sdkjs-plugins/v1", "verify": true},
+    "support": {"host": "support"}
   },
   "placeholderHosts": [],
   "versionPatterns": [

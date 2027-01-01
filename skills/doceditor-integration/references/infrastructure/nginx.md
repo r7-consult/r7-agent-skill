@@ -1,9 +1,9 @@
 ---
 name: nginx
-description: Guidelines for configuring Nginx as a reverse proxy in front of a generated web app - TLS termination, CORS, CSP, WebSocket/upgrade handling, client body limits, and the ONLYOFFICE-specific proxying gotchas that don't show up until the editor is actually loaded through it
+description: Guidelines for configuring Nginx as a reverse proxy in front of a generated web app - TLS termination, CORS, CSP, WebSocket/upgrade handling, client body limits, and the R7 Office-specific proxying gotchas that don't show up until the editor is actually loaded through it
 license: Apache-2.0
 metadata:
-  author: ONLYOFFICE
+  author: R7 Office
 ---
 
 # Nginx Reverse Proxy Guidelines
@@ -13,7 +13,7 @@ metadata:
 Apply when writing or reviewing an `nginx.conf`/server block that:
 - terminates TLS and/or fronts a docker-compose stack as the only publicly exposed service (see [`compose.md`](compose.md)'s docker-compose checklist for the service-topology rule this assumes),
 - reverse-proxies to an app backend and/or a static frontend build,
-- proxies to an ONLYOFFICE Document Server container so the browser only ever talks to one origin.
+- proxies to an R7 Office Document Server container so the browser only ever talks to one origin.
 
 ## Core Reverse-Proxy Checklist
 
@@ -32,12 +32,12 @@ ROUTING
     typical API call) - the default is tuned for neither
 
 SECURITY HEADERS
-├── Content-Security-Policy - see CSP section below for the ONLYOFFICE-
+├── Content-Security-Policy - see CSP section below for the R7 Office-
 │   specific frame-src trap
 ├── X-Content-Type-Options: nosniff, Referrer-Policy: same-origin (or
 │   stricter), Strict-Transport-Security once TLS is actually terminated
 └── Don't set X-Frame-Options/frame-ancestors to deny-everything on a page
-    that itself embeds the ONLYOFFICE editor iframe - see CSP below
+    that itself embeds the R7 Office editor iframe - see CSP below
 ```
 
 ## CORS: never reflect the origin unconditionally
@@ -72,7 +72,7 @@ If a backend framework already sets its own CORS headers (Express `cors()`, a Se
 
 ## CSP: the editor iframe needs an explicit `frame-src`
 
-A strict `default-src 'self'` Content-Security-Policy silently blocks the ONLYOFFICE editor from ever rendering, because [`DocsAPI.DocEditor`](https://api.onlyoffice.com/docs/docs-api/usage-api/doceditor.md) replaces the placeholder with an iframe pointed at the Document Server origin. That origin has to be named:
+A strict `default-src 'self'` Content-Security-Policy silently blocks the R7 Office editor from ever rendering, because [`DocsAPI.DocEditor`](https://api.onlyoffice.com/docs/docs-api/usage-api/doceditor.md) replaces the placeholder with an iframe pointed at the Document Server origin. That origin has to be named:
 
 ```nginx
 add_header Content-Security-Policy "default-src 'self'; frame-src 'self' https://your-documentserver-public-origin; script-src 'self' https://your-documentserver-public-origin; connect-src 'self' https://your-documentserver-public-origin wss://your-documentserver-public-origin;" always;
@@ -100,7 +100,7 @@ The default (1MB) rejects realistic office documents outright with a `413` befor
 
 **The backend has its own body limit, and it has to match.** Every framework enforces one, and each spells sizes its own way - suffixes, units, or plain bytes - so a single value passed verbatim to both nginx and the backend breaks whichever side doesn't parse it. Keep one source of truth and convert it into each side's format (or keep two variables side by side in `.env.example`), then test an upload just under the limit through the proxy.
 
-## Proxying the ONLYOFFICE Document Server
+## Proxying the R7 Office Document Server
 
 **Default to giving Document Server its own origin - a dedicated published port on this same proxy is enough; it doesn't need a separate domain.** A sub-path mount (`/docserver/` on the app's own origin) looks appealing because it lets the CSP below stay at a plain `'self'` with no second origin to name, but Document Server generates some of its own URLs **server-side**, with no awareness of any path prefix it might be mounted under - concretely, the co-editing changes-log cache link (`/cache/files/.../Editor.bin`, handed to the editor's own client-side SDK over the editing WebSocket mid-session) comes back rooted at whatever bare `Host` header this proxy forwarded, never prefixed with `/docserver`. There is no request header that communicates "you're also mounted under this path" for Document Server to honor even if you wanted it to. The result is not a proxying error you'll see in this server's logs at all - the editor loads, opens, and looks completely normal, and then silently fails with a **CSP violation in the browser console** partway through a live session (blocked as a cross-origin script load, since the generated link doesn't match this origin), which reads exactly like "the editor randomly breaks sometimes" with nothing pointing back at the proxy config as the cause. A sub-path mount is not inherently broken for *every* Document Server feature - plain open/edit/save works fine, since those URLs are all client-supplied - but it is fragile in a way that only surfaces once a feature exercises one of Document Server's own self-referential links, so treat "sub-path mount, tested by opening a document once" as unverified, not as passing.
 

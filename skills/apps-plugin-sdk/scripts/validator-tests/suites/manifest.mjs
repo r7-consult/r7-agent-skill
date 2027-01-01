@@ -173,7 +173,7 @@ export default ({ workspace, check }) => {
 
   check(
     "a plain .css import is a warning that says nothing scopes it",
-    plainCss.warningCodes.includes("css") && plainCss.hasFindingMentioning("plain stylesheet", "restyles ONLYOFFICE Apps"),
+    plainCss.warningCodes.includes("css") && plainCss.hasFindingMentioning("plain stylesheet", "restyles R7 Apps"),
     plainCss.messagesFor("css"),
   );
   check(

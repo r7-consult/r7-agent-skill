@@ -1,17 +1,19 @@
 ---
 name: web-converter
-description: Guidance for calling the ONLYOFFICE Docs Conversion API (v8.2.0+) - converting a document from one format to another (e.g. docx -> pdf, csv -> xlsx) via a synchronous or async POST to the Document Server's converter service, with JWT signed requests and format pair validation. Use when the task is "convert this file to X" with no live editing session involved - a bulk converter, an upload pipeline that needs a PDF preview, a format migration job. For the editor's own API contract, use the separate `doceditor` skill; for generating a whole sample integration whose `/convert` route defers back to this one, use `doceditor-integration`. For generating a new document from a builder script rather than converting an existing one, use `web-builder`.
-license: Apache-2.0
+description: Guidance for calling the upstream ONLYOFFICE Docs Conversion API (v8.2.0+) - converting a document from one format to another (e.g. docx -> pdf, csv -> xlsx) via a synchronous or async POST to the Document Server's converter service, with JWT signed requests and format pair validation. This is upstream ONLYOFFICE Docs Conversion API guidance, not a verified R7 Office contract; R7 Office conversion docs live at support.r7-office.ru. Use when the task is "convert this file to X" with no live editing session involved - a bulk converter, an upload pipeline that needs a PDF preview, a format migration job. For the editor's own API contract, use the separate `doceditor` skill; for generating a whole sample integration whose `/convert` route defers back to this one, use `doceditor-integration`. For generating a new document from a builder script rather than converting an existing one, use `web-builder`.
+license: AGPL-3.0-only
 metadata:
-  author: ONLYOFFICE
+  author: R7 Office
   sdk-version: "8.2.0"
 ---
 
-# ONLYOFFICE Web Converter API
+# Document Server Conversion API (upstream ONLYOFFICE Docs Conversion API 8.2.0+; R7 Office docs separate)
 
-Guidance for the **ONLYOFFICE Docs Conversion API**: converting a file from one format to another via a single HTTP call to the Document Server, with no editor session and no `config`/`editorConfig`/`events` payload involved. The official docs below are the field by field source; **Core rules** is what they don't say explicitly: the ways a request or response fails *quietly*. Detail that only some tasks need is in `references/`, routed from **References** below.
+Guidance for the **upstream ONLYOFFICE Docs Conversion API**: converting a file from one format to another via a single HTTP call to the Document Server, with no editor session and no `config`/`editorConfig`/`events` payload involved. The official docs below are the field by field source; **Core rules** is what they don't say explicitly: the ways a request or response fails *quietly*. Detail that only some tasks need is in `references/`, routed from **References** below.
 
 This is a standalone concern from embedding the Document Editor - a live editing session has its own contract (config payload, callback handler, Command Service) covered by the sibling **`doceditor`** skill, and generating a whole sample integration around it (whose `/convert` route defers back to this skill) is the sibling **`doceditor-integration`** skill's job. Reach for those when the task involves `DocsAPI.DocEditor` at all; reach for this one when it's purely "take file A, hand back file B". Generating a file that doesn't exist yet - from data, a template, a script - is the sibling **`web-builder`** skill (`/docbuilder`, a different request and response shape).
+
+> **Scope note:** the Conversion API, format matrix (`onlyoffice-docs-formats`), JWT rules and error codes described here are the **upstream ONLYOFFICE Docs Conversion API**, not a verified R7 Office converter contract. R7 Office's own document server conversion docs are at [https://support.r7-office.ru/document_server/api-document_server/using-api-document_server/conversion-api/](https://support.r7-office.ru/document_server/api-document_server/using-api-document_server/conversion-api/) - verify the format list, endpoint and error codes there before using them for R7 Office, and do not present `onlyoffice-docs-formats` as the R7 matrix.
 
 ## How to use
 

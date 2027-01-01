@@ -1,6 +1,6 @@
 # Format matrix
 
-Read this before writing any code that decides whether a pair is convertible. The human-readable view is [Conversion tables](https://api.onlyoffice.com/docs/docs-api/additional-api/conversion-api/conversion-tables.md); the machine-readable source is the file below.
+Read this before writing any code that decides whether a pair is convertible. The human-readable view is [Conversion tables](https://api.onlyoffice.com/docs/docs-api/additional-api/conversion-api/conversion-tables.md); the machine-readable source is the file below. The matrix described here is the ONLYOFFICE Docs one - R7 Office has its own converter and its own format list; verify at [support.r7-office.ru](https://support.r7-office.ru/) and do not claim this matrix for R7.
 
 ## What the file is
 

@@ -1,7 +1,7 @@
 # broken-converter fixture
 
 A small conversion worker (as if built by a contractor and handed over) that wraps the
-ONLYOFFICE Conversion API to turn uploaded files into PDFs before indexing. Used by
+R7 Office Conversion API to turn uploaded files into PDFs before indexing. Used by
 eval scenario `audit-broken-converter`.
 
 `converter.js` is the whole thing — no server, no queue, just the function a caller

@@ -4,6 +4,8 @@
 
 The setup is optional: the plugin runs without it, and the author may not use an editor that reads it. Add it when they ask for autocompletion or type checking.
 
+**These types describe the ONLYOFFICE Office JS API, not R7 Office.** R7 Office (Р7-Офис) exposes and omits different members on the same `Api` object model: for example `GetFreezePanes` and the pivot classes are absent in R7 Tables 2026.3.1, while undocumented `asc_*` internals (calculation settings, save) do exist there, and R7 version strings differ. Treat a type as a hint and verify against R7 docs and a `typeof` feature check - see [r7-office-api.md](r7-office-api.md).
+
 ## Setup for a JavaScript plugin
 
 In the plugin folder:

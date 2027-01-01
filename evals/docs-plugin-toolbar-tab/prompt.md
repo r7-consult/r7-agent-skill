@@ -7,7 +7,7 @@ timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-onlyoffice docs 9.1, background plugin. i want our own tab on the top toolbar with an "Insert footer" button. i followed the example for adding toolbar items:
+r7-office docs 9.1, background plugin. i want our own tab on the top toolbar with an "Insert footer" button. i followed the example for adding toolbar items:
 
 ```js
 let toolbarMenuMainItem = {

@@ -6,14 +6,18 @@
     "raw": "https://raw.githubusercontent.com/ONLYOFFICE",
     "npmApi": "https://api.npmjs.org",
     "agentSkills": "https://agentskills.io",
-    "onlyoffice": "https://www.onlyoffice.com",
+    "r7-office": "https://www.r7-office.ru",
+    "support": "https://support.r7-office.ru",
+    "githubR7": "https://github.com/r7-consult",
     "pluginsSite": "https://onlyoffice.github.io"
   },
   "sources": {
     "agentSkillsSpec": {"host": "agentSkills"},
-    "onlyoffice": {"host": "onlyoffice"},
+    "r7-office": {"host": "r7-office"},
+    "support": {"host": "support"},
     "apiSite": {"host": "apiSite"},
-    "repo": {"host": "github", "path": "/agent-skills"},
+    "repo": {"host": "githubR7", "path": "/r7-agent-skill"},
+    "upstream": {"host": "github", "path": "/agent-skills"},
     "marketplace": {"host": "github", "path": "/agent-plugins"}
   }
 }

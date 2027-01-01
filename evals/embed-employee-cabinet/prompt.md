@@ -7,7 +7,7 @@ timeout_seconds: 2400
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash, WebFetch]
 ---
 
-React 18 + TypeScript + Vite app (the current directory is the empty project root) for our ONLYOFFICE DocSpace portal https://portal.example.com - it was upgraded recently, find the version yourself if you can, otherwise say so.
+React 18 + TypeScript + Vite app (the current directory is the empty project root) for our R7 Apps portal https://portal.example.com - it was upgraded recently, find the version yourself if you can, otherwise say so.
 
 Our backend returns each employee's DocSpace email and a portal-compatible password hash at GET /api/docspace-credentials. Before the Documents page renders, sign the user in to DocSpace silently with those credentials; on failure show a "Reconnect DocSpace" screen instead of the manager. The Documents page shows room 12345 as a table sorted by name A to Z. Clicking a file opens the editor in our own modal, not on the portal.
 

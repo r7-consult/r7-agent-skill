@@ -7,7 +7,7 @@ timeout_seconds: 1800
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash, WebFetch]
 ---
 
-Vue 3 + Vite intake page for our ONLYOFFICE DocSpace portal https://portal.example.com (the portal was upgraded recently; find the version yourself if you can, otherwise say so). The current directory is the empty project root.
+Vue 3 + Vite intake page for our R7 Apps portal https://portal.example.com (the portal was upgraded recently; find the version yourself if you can, otherwise say so). The current directory is the empty project root.
 
 The user picks a room through the DocSpace room selector; we store the room id and, if the room has a public share link, its share token. Then the same page shows an uploader that drops files into that room. Everything without a page reload.
 

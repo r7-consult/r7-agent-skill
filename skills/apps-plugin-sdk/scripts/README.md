@@ -49,7 +49,7 @@ its browser is missing the pass is skipped with the command to fix it, the way t
 is skipped without `node_modules`.
 
 What it cannot do is the reverse direction: the kit's stylesheets are in the page and the
-ONLYOFFICE Apps client's own are not, so a portal rule beating one of the plugin's is still only
+R7 Apps client's own are not, so a portal rule beating one of the plugin's is still only
 settled by an upload.
 
 The **self-test** (`test-validator.mjs`) runs the validator against deliberately broken projects

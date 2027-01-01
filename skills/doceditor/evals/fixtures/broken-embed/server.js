@@ -8,7 +8,7 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname, "public")));
 
 const STORAGE = path.join(__dirname, "storage");
-const SECRET = process.env.ONLYOFFICE_JWT_SECRET || "my-onlyoffice-secret";
+const SECRET = process.env.R7_JWT_SECRET || "my-r7-office-secret";
 const PUBLIC_URL = process.env.PUBLIC_URL || "http://host.docker.internal:3000";
 const DOCS_URL = process.env.DOCS_URL || "http://localhost:8080";
 

@@ -1,5 +1,5 @@
 // converter.js — ingest pipeline's conversion worker.
-// Converts an uploaded file to PDF via the ONLYOFFICE Conversion API before indexing.
+// Converts an uploaded file to PDF via the R7 Office Conversion API before indexing.
 
 const jwt = require("jsonwebtoken");
 

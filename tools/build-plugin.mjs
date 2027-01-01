@@ -12,9 +12,10 @@
  * left out.
  *
  * What ships:
- *   - .claude-plugin/plugin.json and plugin.json, the two manifests; assets/icon.png; LICENSE
+ *   - .claude-plugin/plugin.json and plugin.json, the two manifests; assets/icon.png; LICENSE;
+ *     LICENSE-APACHE-2.0 and NOTICE.md (the README's licence links point at them)
  *   - README.md, made from the root README: skill links point at SKILL.md, the line for
- *     contributors is dropped
+ *     contributors is dropped (English or Russian wording)
  *   - per skill: SKILL.md, references/, templates/ and scripts/, less the maintainers' part of
  *     scripts/ (READMEs, self-tests, the SDK sync)
  * Every tracked file under skills/ must match a rule below, shipped or dropped: a new file fails
@@ -33,7 +34,14 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(ROOT, "dist");
 
-const ROOT_FILES = [".claude-plugin/plugin.json", "plugin.json", "assets/icon.png", "LICENSE"];
+const ROOT_FILES = [
+  ".claude-plugin/plugin.json",
+  "plugin.json",
+  "assets/icon.png",
+  "LICENSE",
+  "LICENSE-APACHE-2.0",
+  "NOTICE.md",
+];
 
 // First match wins. Paths are relative to skills/<name>/.
 const SKILL_RULES = [
@@ -51,9 +59,12 @@ const SKILL_RULES = [
 ];
 
 // The root README is the repository's page; these turn it into the plugin's.
+// The contributor line is the repository's own ("Изменение или добавление навыка: ...; проверка:
+// ...; релиз: ..."), which runs over two lines; the upstream English README had a one-line
+// "- Changing or adding a skill:" bullet. Either form is dropped, and one of them must match.
 const README_EDITS = [
   [/\]\(skills\/([a-z0-9-]+)\/README\.md\)/g, "](skills/$1/SKILL.md)"],
-  [/^- Changing or adding a skill:.*\n(?: {2}.*\n)*/m, ""],
+  [/^- (?:Changing or adding a skill|Изменение или добавление навыка):.*\n(?: {2}.*\n)*/m, ""],
 ];
 
 function fail(message) {

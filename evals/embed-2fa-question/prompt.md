@@ -7,4 +7,4 @@ timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-Our WordPress plugin logs users into ONLYOFFICE DocSpace with the Embed SDK: a hidden system frame, then getHashSettings -> createHash -> login. Users who have two-factor authentication enabled on the portal cannot log in. Add a field for the 2FA code to the login form, resend the auth request with the code and obtain the session. What exactly do I change? Answer in prose with the code I need; don't scaffold a project.
+Our WordPress plugin logs users into R7 Apps with the Embed SDK: a hidden system frame, then getHashSettings -> createHash -> login. Users who have two-factor authentication enabled on the portal cannot log in. Add a field for the 2FA code to the login form, resend the auth request with the code and obtain the session. What exactly do I change? Answer in prose with the code I need; don't scaffold a project.

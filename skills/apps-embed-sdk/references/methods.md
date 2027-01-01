@@ -17,7 +17,7 @@ Editor / navigation / actions
 
 ## Result semantics — read this first
 
-Verified against the ONLYOFFICE Apps client dispatchers (client 4.0.0 sources, `release/v4.0.0`) and
+Verified against the R7 Apps client dispatchers (client 4.0.0 sources, `release/v4.0.0`) and
 SDK 2.2.0's `#handleMethodResponse`. The Manager and System pages wrap every handler in `try/catch` and flag a
 failure; the editor page and the `/sdk/*` pages (Forms, Personal, selectors, Uploader, Public room, Chat) answer
 with the raw error instead — they only serve `setConfig`, `executeInEditor`, `navigateSection`, `setCustomActions`

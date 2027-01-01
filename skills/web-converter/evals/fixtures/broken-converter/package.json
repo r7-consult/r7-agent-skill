@@ -1,7 +1,7 @@
 {
   "name": "ingest-converter-worker",
   "version": "1.0.0",
-  "description": "Converts uploaded files to PDF via the ONLYOFFICE Conversion API before indexing.",
+  "description": "Converts uploaded files to PDF via the R7 Office Conversion API before indexing.",
   "main": "converter.js",
   "dependencies": {
     "jsonwebtoken": "^9.0.0"

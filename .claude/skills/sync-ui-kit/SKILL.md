@@ -1,7 +1,7 @@
 ---
 name: sync-ui-kit
 description: >
-  Rebuild the apps-ui-kit skill's component manifest from the ONLYOFFICE UI kit's own metadata.
+  Rebuild the apps-ui-kit skill's component manifest from the R7 Office UI kit's own metadata.
   Use when docspace-ui-kit-react has changed and skills/apps-ui-kit/scripts/data/kit-manifest.json
   must follow, when the kit releases a new version, when someone asks to "regenerate the kit
   manifest" or "update check-usage's view of the kit", and when

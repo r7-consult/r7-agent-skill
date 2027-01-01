@@ -1,15 +1,15 @@
 ---
 name: web-builder
-description: Guidance for calling the ONLYOFFICE Docs Document Builder API (v8.2.0+) - generating documents, spreadsheets, presentations or PDFs server side by POSTing the URL of a .js builder script to the Document Server's docbuilder service, synchronously or async, with JWT signed requests, data passed in through `argument`, and the generated files returned as `urls`. Use when the task is "produce a file from data or a template" with no live editing session involved - invoice/report/contract generation, filling a template from a database row, batch document generation, comparing two documents into a tracked-changes result. For converting an existing file between formats, use the separate `web-converter` skill; for the editor's own API contract, use `doceditor`.
-license: Apache-2.0
+description: Guidance for calling the R7 Docs Document Builder API (v8.2.0+) - generating documents, spreadsheets, presentations or PDFs server side by POSTing the URL of a .js builder script to the Document Server's docbuilder service, synchronously or async, with JWT signed requests, data passed in through `argument`, and the generated files returned as `urls`. Use when the task is "produce a file from data or a template" with no live editing session involved - invoice/report/contract generation, filling a template from a database row, batch document generation, comparing two documents into a tracked-changes result. For converting an existing file between formats, use the separate `web-converter` skill; for the editor's own API contract, use `doceditor`.
+license: AGPL-3.0-only
 metadata:
-  author: ONLYOFFICE
+  author: R7 Office
   sdk-version: "8.2.0"
 ---
 
-# ONLYOFFICE Web Builder API
+# R7 Office Web Builder API
 
-Guidance for the **ONLYOFFICE Docs Document Builder API**: generating one or more files by having the Document Server run a `.js` builder script, via a single HTTP endpoint, with no editor session and no `config`/`editorConfig`/`events` payload involved. The official docs below are the field by field source; **Core rules** is what they don't say explicitly: the ways a request, a script or a response fails *quietly*. Detail that only some tasks need is in `references/`, routed from **References** below.
+Guidance for the **R7 Docs Document Builder API**: generating one or more files by having the Document Server run a `.js` builder script, via a single HTTP endpoint, with no editor session and no `config`/`editorConfig`/`events` payload involved. The official docs below are the field by field source; **Core rules** is what they don't say explicitly: the ways a request, a script or a response fails *quietly*. Detail that only some tasks need is in `references/`, routed from **References** below.
 
 This is a standalone concern from its siblings. Turning an *existing* file into another format is the **`web-converter`** skill (`/converter`, a different request and response shape - don't carry its habits over, see below). A live editing session is the **`doceditor`** skill, and generating a whole sample integration around the editor is **`doceditor-integration`**. Office API code that a plugin runs inside an open editor (`callCommand`) is the **`doceditor-plugins`** skill. Reach for this one when the task is "run this script, hand back the files it made".
 

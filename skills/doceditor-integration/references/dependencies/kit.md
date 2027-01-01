@@ -1,8 +1,8 @@
-# ONLYOFFICE UI kit dependency
+# R7 Office UI kit dependency
 
 ## Context & Purpose
 
-The single source of truth for ONLYOFFICE's own [UI kit](https://github.com/ONLYOFFICE/docspace-ui-kit-react), published on npm as `@onlyoffice/apps-ui-kit` - what it is, how to take it on as a real dependency, and the license rule that governs whether it's used directly or ported. [`ui.md`](../ui.md) is the design bar a generated UI is held to; this file is what that bar is *built on*. Read this file before installing, importing, or theming anything from the kit - not just before writing CSS.
+The single source of truth for R7 Office's own [UI kit](https://github.com/ONLYOFFICE/docspace-ui-kit-react), published on npm as `@onlyoffice/apps-ui-kit` - what it is, how to take it on as a real dependency, and the license rule that governs whether it's used directly or ported. [`ui.md`](../ui.md) is the design bar a generated UI is held to; this file is what that bar is *built on*. Read this file before installing, importing, or theming anything from the kit - not just before writing CSS.
 
 ## Reference Documentation Map
 
@@ -37,9 +37,9 @@ The single source of truth for ONLYOFFICE's own [UI kit](https://github.com/ONLY
 
 ## License: check every session, never assume
 
-The kit is currently **AGPL-3.0-only** (confirmed via its `LICENSE` file and `CLAUDE.md`; ONLYOFFICE has only *planned*, not shipped, an MIT relicense). Re-check the live `LICENSE` file every session that touches this - don't carry over either state from memory or a prior session.
+The kit is currently **AGPL-3.0-only** (confirmed via its `LICENSE` file and `CLAUDE.md`; R7 Office has only *planned*, not shipped, an MIT relicense). Re-check the live `LICENSE` file every session that touches this - don't carry over either state from memory or a prior session.
 
-**While it's AGPL, ask the user directly** - batched with `ui.md`'s other ask-step questions, never inferred, never silently defaulted: *"This UI is built on ONLYOFFICE's own UI kit (`@onlyoffice/apps-ui-kit`), currently AGPL-3.0. Use the real component library directly - this project becomes AGPL-3.0 too, with a network-copyleft obligation - or port its design (tokens, layout, component shapes) into fresh, permissively-licensed code with the same look?"*
+**While it's AGPL, ask the user directly** - batched with `ui.md`'s other ask-step questions, never inferred, never silently defaulted: *"This UI is built on R7 Office's own UI kit (`@onlyoffice/apps-ui-kit`), currently AGPL-3.0. Use the real component library directly - this project becomes AGPL-3.0 too, with a network-copyleft obligation - or port its design (tokens, layout, component shapes) into fresh, permissively-licensed code with the same look?"*
 
 * **Port (the default if this is somehow skipped):** never take the dependency or copy its component/style source. Port token *values* (colors, spacing, radii, type scale — facts, not expression) into hand-written components, per "Theming" below.
 * **Use directly (only on explicit acceptance):** install the real `@onlyoffice/apps-ui-kit` npm package and use its components as-is (React target), or port its actual markup/CSS/behavior faithfully (non-React target). This makes the generated project itself AGPL-3.0 - add the kit's real `LICENSE` text (not a summary), set the manifest's license field to match, and disclose the AGPL §13 network-source obligation prominently in the README.
@@ -51,7 +51,7 @@ The kit is currently **AGPL-3.0-only** (confirmed via its `LICENSE` file and `CL
 The kit's own tokens (`Themes.mdx`'s `colorTheme`, type scale, spacing) are the starting point for every generated UI, named style or not - a style *overrides* those tokens, it never replaces the component underneath:
 
 * **A style was named:** apply what real examples show by **overriding the kit's own theme tokens** (`colorTheme`/type/spacing, or the equivalent once ported per the license note above) - the kit's Tile/Row/Table/ModalDialog/Toast components stay the implementation underneath every style; only tokens and, per `ui.md`'s collection-layout answer, the layout change.
-* **Nothing was named:** ground the UI in **the kit's own `Themes.mdx` and component docs** - current color tokens, type scale, spacing, and each component family's actual shape (Tile, Row, Selector, ModalDialog, Toast, progress/loader). Its component set is enough to compose upload/convert/create-new screens too, without also consulting the Node.js sample's markup. The official ONLYOFFICE site fills in whatever the kit doesn't cover - page chrome, wordmark, general brand tone.
+* **Nothing was named:** ground the UI in **the kit's own `Themes.mdx` and component docs** - current color tokens, type scale, spacing, and each component family's actual shape (Tile, Row, Selector, ModalDialog, Toast, progress/loader). Its component set is enough to compose upload/convert/create-new screens too, without also consulting the Node.js sample's markup. The official R7 Office site fills in whatever the kit doesn't cover - page chrome, wordmark, general brand tone.
 
 ### Theme mode (light / dark / system)
 
@@ -63,5 +63,5 @@ The kit's own tokens (`Themes.mdx`'s `colorTheme`, type scale, spacing) are the 
 * Treating the kit as optional, or asking *whether* to use it at all - the only actual exception is an explicit faithful port request ([`ui.md`](../ui.md)'s "Pick the mode").
 * Silently choosing "use it directly" or "port it" instead of asking the license question while the kit is AGPL - a license decision this consequential is never inferred or defaulted, in either direction.
 * Silently defaulting to light or dark theme mode instead of asking (or offering "system" when there's no preference) - see "Theme mode" above.
-* Guessing ONLYOFFICE's colors/typeface/component shapes instead of reading the kit's own docs - a from-memory approximation of a component the kit actually ships.
+* Guessing R7 Office's colors/typeface/component shapes instead of reading the kit's own docs - a from-memory approximation of a component the kit actually ships.
 * Using the kit's component "because it's the obvious name" without reading its source - see "Install and verify" above.

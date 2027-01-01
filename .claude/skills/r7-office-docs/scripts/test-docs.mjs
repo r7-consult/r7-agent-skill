@@ -34,21 +34,21 @@ function check(name, actual, expected) {
   }
 }
 
-const ROOT_LLMS = `# ONLYOFFICE API Documentation
+const ROOT_LLMS = `# R7 Office API Documentation
 
 > API documentation.
 
-## ONLYOFFICE Docs
+## R7 Docs
 
-- [Docs API](https://api.onlyoffice.io/docs/docs-api/llms.txt): Integrate ONLYOFFICE Docs.
+- [Docs API](https://api.onlyoffice.io/docs/docs-api/llms.txt): Integrate R7 Docs.
 
-## ONLYOFFICE DocSpace
+## R7 Apps
 
 - [Embed SDK](https://api.onlyoffice.io/docspace/javascript-sdk/llms.txt): Embed DocSpace in your web app.
 - [Plugins SDK](https://api.onlyoffice.io/docspace/plugins-sdk/llms.txt): Extend the DocSpace portal.
 `;
 
-const SECTION_LLMS = `# ONLYOFFICE DocSpace: Embed SDK
+const SECTION_LLMS = `# R7 Apps: Embed SDK
 
 ## Embedding modes
 
@@ -98,9 +98,9 @@ Done.
 // parseIndex
 const root = parseIndex(ROOT_LLMS);
 check("parseIndex: three entries under two groups", root.map((e) => [e.title, e.group]), [
-  ["Docs API", "ONLYOFFICE Docs"],
-  ["Embed SDK", "ONLYOFFICE DocSpace"],
-  ["Plugins SDK", "ONLYOFFICE DocSpace"],
+  ["Docs API", "R7 Docs"],
+  ["Embed SDK", "R7 Apps"],
+  ["Plugins SDK", "R7 Apps"],
 ]);
 check("parseIndex: summary without the colon", root[1].summary, "Embed DocSpace in your web app.");
 const section = parseIndex(SECTION_LLMS);

@@ -43,7 +43,9 @@ A variation with neither `"type"` nor `isVisual` is started as an invisible plug
 
 ## The page
 
-`url` is the plugin's page, relative to the folder. It must load the plugin runtime from its absolute address:
+`url` is the plugin's page, relative to the folder. Which `plugins.js` address the page loads depends on the editor guidance it follows:
+
+- **ONLYOFFICE Docs (upstream-only guidance), including a marketplace submission:** load the runtime from its absolute address:
 
 ```html
 <script type="text/javascript" src="https://onlyoffice.github.io/sdkjs-plugins/v1/plugins.js"></script>
@@ -52,6 +54,8 @@ A variation with neither `"type"` nor `isVisual` is started as an invisible plug
 ```
 
 Plugins inside the marketplace repository often use `../v1/plugins.js`; that path exists only next to the marketplace's own `v1/` folder and breaks the moment the plugin is installed from anywhere else.
+
+- **R7 Office:** the [R7 first-plugin guide](https://support.r7-office.ru/desktop-editors/developers-de/plugins/get-started/first-plugin/) documents a relative `../v1/plugins.js` in its documented layout (a `v1/` runtime folder next to the plugin). Follow the guide's layout and the local R7 install layout for the loader/runtime path; the upstream hosted URL above is ONLYOFFICE guidance. Check which `plugins.js` path matches your target install before writing or reviewing the page.
 
 ## What the marketplace adds
 

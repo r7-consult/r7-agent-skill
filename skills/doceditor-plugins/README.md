@@ -1,6 +1,6 @@
-# ONLYOFFICE Docs Editor Plugins Skill
+# R7 Docs Editor Plugins Skill
 
-A skill that teaches an AI coding agent to build, fix and review **plugins that run inside the ONLYOFFICE Docs editors** - the HTML/JS add-ons with a `config.json`, an `index.html` and `window.Asc.plugin` that add a toolbar button, a side panel, a modal window, a context-menu item or a background helper to the document, spreadsheet, presentation and PDF editors. DocSpace portal plugins are the sibling **[`apps-plugin-sdk`](../apps-plugin-sdk/README.md)** skill; embedding the editor in a web page is **[`doceditor`](../doceditor/README.md)**.
+A skill that teaches an AI coding agent to build, fix and review **plugins that run inside the R7 Docs editors** - the HTML/JS add-ons with a `config.json`, an `index.html` and `window.Asc.plugin` that add a toolbar button, a side panel, a modal window, a context-menu item or a background helper to the document, spreadsheet, presentation and PDF editors. DocSpace portal plugins are the sibling **[`apps-plugin-sdk`](../apps-plugin-sdk/README.md)** skill; embedding the editor in a web page is **[`doceditor`](../doceditor/README.md)**.
 
 Editor plugins fail without an error. A context-menu item appears and its click never arrives, because the click event is not declared in `config.json`. A command reads a variable from the plugin's scope and gets `undefined`, because the command is source text run inside the editor. A plugin that works inside the marketplace repository is blank once installed, because its page loads `plugins.js` by a relative path. A right panel opens on the left on an older editor, because `"type"` is read only from 8.1.0. This skill encodes those rules and checks them. The body is [`SKILL.md`](SKILL.md).
 
@@ -23,11 +23,11 @@ node scripts/validate-plugin.mjs path/to/plugin
 
 ## Installing it
 
-As part of the `onlyoffice-devtools` plugin - see [Install](../../README.md#install) in the root README. On its own: copy this directory to where your agent scans for skills, or hand it `SKILL.md`.
+As part of the `r7-agent-skill` plugin - see [Install](../../README.md#install) in the root README. On its own: copy this directory to where your agent scans for skills, or hand it `SKILL.md`.
 
 ## What it targets
 
-The plugin API of ONLYOFFICE Docs **10.0.0**, as typed by [`@onlyoffice/doceditor-plugin-types`](https://github.com/ONLYOFFICE/doceditor-plugin-types); rules that start in an older version name it (8.1.0 for `"type"`, the right panel, background plugins and the toolbar; 7.4.0 for the context menu). Built from the [plugin documentation](https://api.onlyoffice.com/docs/plugins/get-started/overview.md) and the editors' sources.
+The plugin API of R7 Docs **10.0.0**, as typed by [`@onlyoffice/doceditor-plugin-types`](https://github.com/ONLYOFFICE/doceditor-plugin-types); rules that start in an older version name it (8.1.0 for `"type"`, the right panel, background plugins and the toolbar; 7.4.0 for the context menu). Built from the [plugin documentation](https://api.onlyoffice.com/docs/plugins/get-started/overview.md) and the editors' sources.
 
 ## Maintaining it
 

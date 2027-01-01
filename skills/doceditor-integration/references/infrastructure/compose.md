@@ -1,9 +1,9 @@
 ---
 name: docker-compose
-description: Guidelines for writing and hardening docker-compose orchestrations - service topology, networking, environment/secrets wiring, runtime security hardening, and the ONLYOFFICE-specific address-split this stack needs to get right
+description: Guidelines for writing and hardening docker-compose orchestrations - service topology, networking, environment/secrets wiring, runtime security hardening, and the R7 Office-specific address-split this stack needs to get right
 license: Apache-2.0
 metadata:
-  author: ONLYOFFICE
+  author: R7 Office
 ---
 
 ## When to Use
@@ -12,7 +12,7 @@ Apply these guidelines when:
 - Writing or reviewing a `docker-compose.yml` (service topology, networking, environment, volumes)
 - Hardening a service at runtime - non-root user, `read_only`, dropped capabilities, resource limits
 - A container that builds fine fails only once it's actually started this way — permission errors, `chown` failures, a service that can't reach another by name
-- Running an ONLYOFFICE Document Server alongside a backend/frontend in the same stack
+- Running an R7 Office Document Server alongside a backend/frontend in the same stack
 
 For the Dockerfile each service is built from, see [`docker.md`](docker.md) - that file owns image size, layer caching, multi-stage builds, and the Dockerfile side security checks; this one owns everything about running the resulting images together.
 
@@ -82,7 +82,7 @@ WHEN A SERVICE'S ADDRESS IS USED BOTH SERVER-SIDE AND FROM THE BROWSER
     interchangeable; conflating them surfaces as ERR_NAME_NOT_RESOLVED
     in the browser console, not as a container-side error
 
-RUNNING AN ONLYOFFICE DOCUMENT SERVER + BACKEND LOCALLY IN COMPOSE
+RUNNING AN R7 Office DOCUMENT SERVER + BACKEND LOCALLY IN COMPOSE
 ├── Fixing the browser's address (above) surfaces a second-order problem:
 │   Document Server builds self-referential URLs (a save/force-save
 │   callback's `url`, a conversion response's `fileUrl`) from whatever

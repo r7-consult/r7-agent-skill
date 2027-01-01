@@ -1,6 +1,6 @@
 # How the portal loads and runs a plugin
 
-What the loader actually does with a plugin — not what the types allow — and therefore why a plugin can install cleanly and do nothing. Observed in the ONLYOFFICE Apps client this skill targets.
+What the loader actually does with a plugin — not what the types allow — and therefore why a plugin can install cleanly and do nothing. Observed in the R7 Apps client this skill targets.
 
 Contents: [The switches](#before-anything-loads-the-switches) · [The loading sequence](#the-loading-sequence) · [When loading fails](#when-loading-fails) · [Silent failures](#silent-failures) · [What actually breaks the portal](#what-actually-breaks-the-portal) · [Limits](#limits)
 

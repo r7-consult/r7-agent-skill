@@ -1,7 +1,7 @@
 ---
-name: onlyoffice-docs
+name: r7-office-docs
 description: >
-  Navigate the ONLYOFFICE API documentation (api.onlyoffice.com, or the docs stand for a
+  Navigate the R7 Office API documentation (api.onlyoffice.com, or the docs stand for a
   section production does not serve yet) while working on the skills of this repository: find the
   page that states a signature, field, default, enum value, endpoint or event, print it or one
   heading of it, and check whether production serves the Markdown docs at all. Use when writing
@@ -13,7 +13,7 @@ description: >
 allowed-tools: Bash(node ${CLAUDE_SKILL_DIR}/scripts/docs.mjs *)
 ---
 
-# Navigate the ONLYOFFICE API documentation
+# Navigate the R7 Office API documentation
 
 The docs site publishes every page as Markdown (`<page-url>.md`) and an index per section
 (`<section>/llms.txt`). `scripts/docs.mjs` reads them from production (`apiSite` in the root
@@ -22,12 +22,12 @@ The shipped skills describe the site by URL and never depend on this script; thi
 their authors check what the site says.
 
 ```
-node .claude/skills/onlyoffice-docs/scripts/docs.mjs status                                # production vs stand, per section
-node .claude/skills/onlyoffice-docs/scripts/docs.mjs sections                              # the sections of the site
-node .claude/skills/onlyoffice-docs/scripts/docs.mjs find uploader mode --section embed-sdk # pages whose title, URL or summary contain every word
-node .claude/skills/onlyoffice-docs/scripts/docs.mjs page TFrameConfig                     # a type name, a site path (docspace/…, no leading slash) or a URL
-node .claude/skills/onlyoffice-docs/scripts/docs.mjs page SDKInstance --toc                # headings only, then --heading <text> for one part
-node .claude/skills/onlyoffice-docs/scripts/test-docs.mjs                                  # offline self-test of the parsers
+node .claude/skills/r7-office-docs/scripts/docs.mjs status                                # production vs stand, per section
+node .claude/skills/r7-office-docs/scripts/docs.mjs sections                              # the sections of the site
+node .claude/skills/r7-office-docs/scripts/docs.mjs find uploader mode --section embed-sdk # pages whose title, URL or summary contain every word
+node .claude/skills/r7-office-docs/scripts/docs.mjs page TFrameConfig                     # a type name, a site path (docspace/…, no leading slash) or a URL
+node .claude/skills/r7-office-docs/scripts/docs.mjs page SDKInstance --toc                # headings only, then --heading <text> for one part
+node .claude/skills/r7-office-docs/scripts/test-docs.mjs                                  # offline self-test of the parsers
 ```
 
 Section aliases for `--section`: `apps-embed-sdk` or `embed-sdk`, `apps-plugin-sdk` or `plugins-sdk`,
@@ -70,5 +70,5 @@ site (a local docs build); `--refresh` bypasses the one-hour cache.
   (`ui/overlays/aside`, `ui/form-controls/text-input`) — the group is the Storybook group, so
   `find` by the component's name rather than guessing it; `components/*` is the portal's
   composites (selectors, errors, providers), not the components.
-- `docs/*`: the ONLYOFFICE Docs editor family — Docs API, Office API, editor plugins and macros,
+- `docs/*`: the R7 Docs editor family — Docs API, Office API, editor plugins and macros,
   Document Builder, Desktop Editors.

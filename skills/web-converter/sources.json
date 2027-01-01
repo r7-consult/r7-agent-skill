@@ -3,7 +3,8 @@
   "sources": {
     "docs": {"host": "apiSite", "path": "/docs", "verify": true},
     "formats": {"host": "github", "path": "/document-formats", "verify": true},
-    "formatsRaw": {"host": "raw", "path": "/document-formats/master", "verify": false}
+    "formatsRaw": {"host": "raw", "path": "/document-formats/master", "verify": false},
+    "support": {"host": "support"}
   },
   "placeholderHosts": ["documentserver","docs.internal","docs.ourcompany.internal"],
   "versionPatterns": [

@@ -96,7 +96,7 @@ export const collectPeerStubs = (projectDir) => {
 const peerImports = (projectDir, kitDir, manifest) => {
   // Beside the kit, in whichever node_modules holds it: a hoisted workspace has none of its own.
   const modulesDir = path.resolve(kitDir, ...UI_KIT_PACKAGE.split("/").map(() => ".."));
-  const cacheFile = path.join(modulesDir, ".cache", "onlyoffice-plugin-preview", "peer-imports.json");
+  const cacheFile = path.join(modulesDir, ".cache", "r7-office-plugin-preview", "peer-imports.json");
   const key = `${manifest.version}:${fs.statSync(path.join(kitDir, "package.json")).mtimeMs}:${kitDir}`;
 
   try {

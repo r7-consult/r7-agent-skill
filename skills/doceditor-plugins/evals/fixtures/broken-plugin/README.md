@@ -1,6 +1,6 @@
 # Ticket helper
 
-An ONLYOFFICE Docs plugin for the document editor. Right-click selected text -> "Make ticket link" turns it into `TCK-<text>`; the right-hand panel shows the selected text and how many ticket links the document has; a toolbar tab "Tickets" has a "Settings" button that opens `settings.html`; each paragraph with a ticket is marked with an annotation.
+An R7 Docs plugin for the document editor. Right-click selected text -> "Make ticket link" turns it into `TCK-<text>`; the right-hand panel shows the selected text and how many ticket links the document has; a toolbar tab "Tickets" has a "Settings" button that opens `settings.html`; each paragraph with a ticket is marked with an annotation.
 
 Notes from the team:
 

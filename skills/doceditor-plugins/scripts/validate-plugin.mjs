@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Validates an ONLYOFFICE Docs editor plugin folder: config.json, the files it names, how its pages
+// Validates an R7 Docs editor plugin folder: config.json, the files it names, how its pages
 // load the plugin runtime, and whether the events its scripts listen for can reach them.
 //
 //   node validate-plugin.mjs <plugin-dir> [--json]
@@ -184,9 +184,9 @@ export function validatePlugin(dir) {
     if (typeof v.url === "string" && !/^(https?:)?\/\//.test(v.url) && existsSync(path.join(dir, filePart(v.url)))) {
       const sources = scriptSources(readFileSync(path.join(dir, filePart(v.url)), "utf8"));
       const runtime = sources.filter((s) => /(^|\/)plugins\.js(\?|$)/.test(s));
-      if (!runtime.length) add("error", "no-runtime", `${at}.url`, `the page does not load plugins.js, so window.Asc.plugin never exists; load ${RUNTIME_URL}`);
+      if (!runtime.length) add("error", "no-runtime", `${at}.url`, `the page does not load plugins.js, so window.Asc.plugin never exists; for ONLYOFFICE load ${RUNTIME_URL}, for R7 Office follow the R7 first-plugin guide's documented layout (https://support.r7-office.ru/desktop-editors/developers-de/plugins/get-started/first-plugin/)`);
       for (const s of runtime.filter((s) => !/^(https?:)?\/\//.test(s))) {
-        add("error", "relative-runtime", `${at}.url`, `loads plugins.js from "${s}", which exists only inside the marketplace repository; load ${RUNTIME_URL}`);
+        add("warning", "relative-runtime", `${at}.url`, `loads plugins.js from the relative path "${s}". That is the layout the R7 first-plugin guide documents (a sibling v1/ folder holding the runtime) and works on an R7 Office install. For an ONLYOFFICE marketplace install a relative path resolves only inside the marketplace repository - load ${RUNTIME_URL} there instead`);
       }
     }
   });

@@ -83,7 +83,7 @@ the browser withholds the portal cookie — that is the token table in SKILL.md 
 
 | Situation | Use |
 |---|---|
-| Portal on SDK 2.2 (ONLYOFFICE Apps 4.0), project has a bundler | `npm i @onlyoffice/docspace-sdk-js@^2.2.0`, `import SDK from "@onlyoffice/docspace-sdk-js"` |
+| Portal on SDK 2.2 (R7 Apps 4.0), project has a bundler | `npm i @onlyoffice/docspace-sdk-js@^2.2.0`, `import SDK from "@onlyoffice/docspace-sdk-js"` |
 | Portal older than the npm package | the portal script `<script src="{portal}/static/scripts/sdk/{v}/api.js">` — always in sync with the portal's frame paths, postMessage protocol and mode set; keep npm as a devDependency for types only |
 | No build step (plain HTML, CMS page) | the portal script; config may go on the script URL as query params, `init=true` auto-initializes (see [config-reference](config-reference.md#script-tag-configs)) |
 | Portal version undetectable | the portal script, newest known version that answers 200 |

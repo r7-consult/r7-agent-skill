@@ -59,7 +59,7 @@ server {
 }
 
 # Document Server gets its own server block, proxied at root - never a
-# sub-path mount unless nginx.md's "Proxying the ONLYOFFICE Document
+# sub-path mount unless nginx.md's "Proxying the R7 Office Document
 # Server" section's caveats are explicitly accepted. A sub-path mount
 # silently breaks Document-Server-issued self-referential links (the
 # co-editing changes-log cache link, confirmed on version history's diff

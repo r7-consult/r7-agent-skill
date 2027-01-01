@@ -22,9 +22,9 @@ keeps that contract on client 4.0.0; the rest reject with `API_ERROR`, [methods]
 
 ## 1. Credential-replay (password hash) — the classic plugin flow
 
-Used when the host app manages its own users and links each to an ONLYOFFICE Apps account.
+Used when the host app manages its own users and links each to an R7 Apps account.
 
-**One-time linking** (user enters ONLYOFFICE Apps email + password in *your* form):
+**One-time linking** (user enters R7 Apps email + password in *your* form):
 
 ```js
 // hidden system frame does the crypto — password never leaves the page unhashed
@@ -161,7 +161,7 @@ frame signs the user in (or up) automatically. No hashes, no tokens in the host 
 
 ## 5. API keys
 
-An ONLYOFFICE Apps **API key** (Developer Tools → API keys) is a `Bearer` credential for the
+An R7 Apps **API key** (Developer Tools → API keys) is a `Bearer` credential for the
 REST API: the portal validates it as the key owner with the key's permissions as scopes
 (`ApiKeyBearerAuthHandler`, client 4.0.0). Validate it via `GET /api/2.0/keys/@self`; on
 401/403 mark it invalid and surface reconnect UX. This is the right credential for

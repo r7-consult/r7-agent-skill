@@ -1,6 +1,6 @@
-# ONLYOFFICE Apps plugin skill
+# R7 Apps plugin skill
 
-Teaches an AI coding agent to build, audit and explain ONLYOFFICE Apps (formerly DocSpace)
+Teaches an AI coding agent to build, audit and explain R7 Apps (formerly DocSpace)
 plugins: React components built from the portal's own UI kit, registered through the Plugins
 SDK (`@onlyoffice/docspace-plugin-sdk`). Describe the feature and the agent produces a built,
 validated project with an uploadable `dist/plugin.zip`.
@@ -19,7 +19,7 @@ and the validator are built around those silent failures.
 
 ## Install
 
-Comes with the `onlyoffice-devtools` plugin — see [Install](../../README.md#install). On its own, copy
+Comes with the `r7-agent-skill` plugin — see [Install](../../README.md#install). On its own, copy
 or symlink this directory to where your agent scans for skills (for example
 `~/.claude/skills/apps-plugin-sdk/`), or hand it `SKILL.md`. It leans on the `apps-ui-kit` skill for the
 kit's own rules; without it, the agent reads the kit's READMEs from the project's
@@ -39,7 +39,7 @@ Chromium are the only things that touch the network. What each pass checks and w
 
 ## Targets
 
-SDK `@onlyoffice/docspace-plugin-sdk` **`^3.0.0`** and ONLYOFFICE Apps **4.0**. Generated plugins
+SDK `@onlyoffice/docspace-plugin-sdk` **`^3.0.0`** and R7 Apps **4.0**. Generated plugins
 are TypeScript + React 19, built with Vite and packed by the SDK's own `build-docspace-plugin`,
 matching the SDK's template. SDK 2 plugins (webpack, `window.Plugins`, declarative `IBox` trees)
 still run on the portal; the skill reads them but the validator does not check them.

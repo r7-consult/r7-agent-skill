@@ -1,4 +1,4 @@
-// Generates a PDF invoice per order through the ONLYOFFICE Document Builder API.
+// Generates a PDF invoice per order through the R7 Document Builder API.
 // Called by the billing queue worker once per paid order.
 
 const fs = require("fs");

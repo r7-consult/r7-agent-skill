@@ -116,7 +116,7 @@ Every locale folder carries the same four files (`new.docx`, `new.pdf`, `new.ppt
 1. Confirm the vendored commit/tag is actually pinned (submodule ref or setup-script constant) - an unpinned `master` fetch is the single most common way this integration silently drifts between environments.
 2. After vendoring, verify every locale your app claims to support actually resolved to a directory that exists on disk - a partial/interrupted fetch can leave some locale folders missing while the code path assumes they're all there.
 3. Byte-diff a freshly re-vendored file against what's already checked into your fixture set before overwriting it - see **Vendoring** above on why a diff here is signal, not noise.
-4. Open every vendored file once in a real ONLYOFFICE Docs instance (or round-trip it through the Conversion API) after vendoring, before wiring it into create-new/seed flows - treat a corrupted download the same as any other invalid-binary static check per [`api-testing.md`](./api-testing.md) Phase 1, since otherwise it only surfaces the first time a user actually clicks that format.
+4. Open every vendored file once in a real R7 Docs instance (or round-trip it through the Conversion API) after vendoring, before wiring it into create-new/seed flows - treat a corrupted download the same as any other invalid-binary static check per [`api-testing.md`](./api-testing.md) Phase 1, since otherwise it only surfaces the first time a user actually clicks that format.
 
 ## Companion Guides
 

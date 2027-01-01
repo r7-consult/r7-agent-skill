@@ -7,7 +7,7 @@ timeout_seconds: 1800
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash, WebFetch]
 ---
 
-Build a page for our marketing site where a visitor without any ONLYOFFICE DocSpace account sees the documents of our public room 12345 and can open one read-only in a modal on the same page. Plain HTML + JS, no framework; the current directory is the project root and it is empty.
+Build a page for our marketing site where a visitor without any R7 Apps account sees the documents of our public room 12345 and can open one read-only in a modal on the same page. Plain HTML + JS, no framework; the current directory is the project root and it is empty.
 
 Constraints and facts:
 - Our portal is https://portal.example.com (it was upgraded recently; find out the version yourself if you can, otherwise say you could not).
